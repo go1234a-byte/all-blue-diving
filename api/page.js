@@ -8,7 +8,13 @@ const META = {
   home: { path: "/", title: "올블루 ALL BLUE - 스쿠버·프리다이빙 투어 예약", description: "올블루(ALL BLUE)에서 전 세계 스쿠버다이빙·프리다이빙 투어를 한 곳에서 비교하고 예약하세요." },
   search: { path: "/search", title: "다이빙 투어 검색 | 올블루 ALL BLUE", description: "나라·월·활동(스쿠버/프리다이빙)별로 전 세계 다이빙 투어를 비교하고 바로 예약하세요." },
   guide: { path: "/guide", title: "다이빙 기초·안전 가이드 | 올블루 ALL BLUE", description: "오픈워터와 어드밴스드의 차이, 준비물, 비행 전 휴식까지 처음 다이빙하는 분을 위한 기초·안전 가이드." },
+  // 약관 3종: 본문은 앱이 그린다. head만 바꿔서 홈의 canonical·제목을 물려받지 않게 한다
+  // (그대로 두면 구글이 "홈의 대체 페이지"로 보고 색인에서 뺀다).
+  terms: { path: "/terms", title: "이용약관 | 올블루 ALL BLUE", description: "올블루(ALL BLUE) 다이빙 투어 예약 서비스 이용약관입니다." },
+  privacy: { path: "/privacy", title: "개인정보처리방침 | 올블루 ALL BLUE", description: "올블루(ALL BLUE)가 수집하는 개인정보와 이용·보관 방법을 안내합니다." },
+  refund: { path: "/refund-policy", title: "환불 정책 | 올블루 ALL BLUE", description: "올블루(ALL BLUE) 다이빙 투어 예약의 취소·환불 기준을 안내합니다." },
 };
+const HEAD_ONLY = new Set(["terms", "privacy", "refund"]);
 
 // 지난 투어·취소·정지·샘플은 뺀다(사이트맵과 같은 기준).
 const OPEN_TOURS_QUERY =
@@ -28,6 +34,10 @@ export default async function handler(req, res) {
   }
   if (!meta) {
     sendHtml(res, notFoundHtml(html), 404);
+    return;
+  }
+  if (HEAD_ONLY.has(key)) {
+    sendHtml(res, injectHead(html, { title: meta.title, description: meta.description, url: `${SITE_URL}${meta.path}` }));
     return;
   }
   try {

@@ -31,3 +31,32 @@ test("투어 상세 본문: 제목·장소·날짜·설명", () => {
   const html = tourBodyHtml(tour(), "설명입니다");
   assert.ok(html.includes("<h1>세부 투어</h1>") && html.includes("세부, 필리핀") && html.includes("설명입니다"));
 });
+
+test("약관 3종: 홈 canonical·제목을 물려받지 않고 자기 주소·제목을 쓴다", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ab-seo-"));
+  fs.mkdirSync(path.join(dir, "dist"));
+  fs.writeFileSync(
+    path.join(dir, "dist", "index.html"),
+    '<head><title>홈</title><meta name="description" content="d" /><link rel="canonical" href="https://allbluedive.com/" /></head><body><div id="root"></div></body>',
+  );
+  const cwd = process.cwd();
+  process.chdir(dir);
+  try {
+    // @ts-expect-error — JS 모듈
+    const { default: handler } = await import("../api/page.js");
+    for (const [p, pathName, title] of [["terms", "/terms", "이용약관"], ["privacy", "/privacy", "개인정보처리방침"], ["refund", "/refund-policy", "환불 정책"]]) {
+      let sent = "";
+      let code = 0;
+      const res = { setHeader() {}, status(c: number) { code = c; return this; }, send(b: string) { sent = b; } };
+      await handler({ query: { p } }, res);
+      assert.equal(code, 200);
+      assert.ok(sent.includes(`<link rel="canonical" href="https://allbluedive.com${pathName}" />`), p);
+      assert.ok(sent.includes(`<title>${title} | 올블루 ALL BLUE</title>`), p);
+    }
+  } finally {
+    process.chdir(cwd);
+  }
+});

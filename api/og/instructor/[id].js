@@ -57,8 +57,8 @@ function buildMeta(ins) {
     image: ins.avatar_url || undefined,
     ogType: "profile",
     jsonLd,
-    // 미인증 강사는 사이트맵에서 빠져 있다 — 같은 기준으로 색인도 막는다.
-    noindex: !ins.verified_status,
+    // 미인증·샘플 강사는 사이트맵에서 빠져 있다 — 같은 기준으로 색인도 막는다.
+    noindex: !ins.verified_status || String(ins.name ?? "").includes("(샘플"),
   };
 }
 

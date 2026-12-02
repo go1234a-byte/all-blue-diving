@@ -10,6 +10,18 @@
       "destination": "/api/page?p=guide"
     },
     {
+      "source": "/terms",
+      "destination": "/api/page?p=terms"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/api/page?p=privacy"
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/api/page?p=refund"
+    },
+    {
       "source": "/tour/:id",
       "destination": "/api/og/tour/:id"
     },

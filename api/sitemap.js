@@ -70,7 +70,8 @@ export default async function handler(req, res) {
       `${SUPABASE_URL}/rest/v1/tours?cancelled_at=is.null&admin_status=is.null&title=not.ilike.*%28%EC%83%98%ED%94%8C*&select=id,created_at`,
     ),
     fetchJson(
-      `${SUPABASE_URL}/rest/v1/instructors?verified_status=eq.true&select=id,created_at`,
+      // 이름에 "(샘플"이 든 시연용 강사는 투어와 같은 기준으로 뺀다.
+      `${SUPABASE_URL}/rest/v1/instructors?verified_status=eq.true&name=not.ilike.*%28%EC%83%98%ED%94%8C*&select=id,created_at`,
     ),
   ]);
 
