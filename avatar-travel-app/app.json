@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "다녀올게",
+    "slug": "daniyeo-olge",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.daniyeoolge.app",
+      "infoPlist": {
+        "NSPhotoLibraryAddUsageDescription": "아바타가 찍은 필름 사진을 갤러리에 저장하려면 사진 접근 권한이 필요해요.",
+        "NSPhotoLibraryUsageDescription": "아바타가 찍은 필름 사진을 갤러리에 저장하려면 사진 접근 권한이 필요해요."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.daniyeoolge.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "server"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      [
+        "expo-notifications",
+        {
+          "color": "#E4572E"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "아바타가 찍은 필름 사진을 갤러리에 저장하려면 사진 접근 권한이 필요해요.",
+          "savePhotosPermission": "아바타가 찍은 필름 사진을 갤러리에 저장해요.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ]
+    ],
+    "scheme": "daniyeoolge",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
