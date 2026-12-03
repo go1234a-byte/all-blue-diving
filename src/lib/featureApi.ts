@@ -57,8 +57,8 @@ export interface SeasonRow { id?: string; destination_id: string; month: number;
 
 export const CONFIDENCE_LABEL: Record<SeasonRow["confidence"], string> = { OFFICIAL: "공식 자료", OPERATOR: "직접 다녀옴", ROUGH: "대략" };
 export const PURPOSES: { key: string; label: string }[] = [
-  { key: "scuba", label: "스쿠버" }, { key: "freedive", label: "프리다이빙" }, { key: "beginner", label: "초보" },
-  { key: "big", label: "대형어" }, { key: "macro", label: "마크로" }, { key: "golf", label: "골프" },
+  { key: "scuba", label: "스쿠버" }, { key: "freedive", label: "프리다이빙" }, { key: "snorkel", label: "스노클" }, { key: "beginner", label: "초보" },
+  { key: "big", label: "대형어" }, { key: "macro", label: "마크로" },
 ];
 
 /** 검증 1년 경과 = 낡음 표시(노란 점). 2년 경과 칸은 서버가 아예 내려주지 않는다. */

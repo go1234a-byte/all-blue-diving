@@ -18,6 +18,7 @@ import {
   type Destination, type SeasonRow,
 } from "@/lib/featureApi";
 
+const ZONES = ["한국", "일본", "필리핀", "동남아", "대양주", "인도양", "홍해·중동", "아프리카", "유럽", "아메리카", "민물·아이스"];
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 // 1(비추천)~5(최고). 빈 칸은 점선 — "자료 없음"을 "나쁨"으로 읽히지 않게 한다.
 const CELL = ["", "bg-muted text-muted-foreground", "bg-primary/15", "bg-primary/35", "bg-primary/60 text-primary-foreground", "bg-primary text-primary-foreground"];
@@ -98,7 +99,9 @@ export const WhenToDive = () => {
   // 자료가 아직 "대략" 수준이라 검토 전까지 검색 노출은 막는다(/dive 와 같은 기준).
   usePageMeta({ title: "언제 갈까? 다이빙 시즌 캘린더", description: "세부·아닐라오·푸에르토갈레라 달마다 다이빙하기 좋은 시기와 그 달 출발 투어", path: "/when-to-dive", noindex: true });
   const { data, error } = useSeason();
-  const [country, setCountry] = useState<string>("all");
+  const [zone, setZone] = useState<string>("all");
+  const [liveaboard, setLiveaboard] = useState(false);
+  const [sortNow, setSortNow] = useState(false);
   const [purpose, setPurpose] = useState<string | null>(null);
   const [sel, setSel] = useState<{ destId: string; month: number } | null>(null);
   const nowMonth = new Date().getMonth() + 1;
@@ -113,9 +116,12 @@ export const WhenToDive = () => {
   if (error) return <Shell><p className="py-16 text-center text-sm text-muted-foreground">시즌 정보를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p></Shell>;
   if (!data) return <Shell><p className="py-16 text-center text-sm text-muted-foreground">불러오는 중…</p></Shell>;
 
-  const countries = Array.from(new Map(data.dests.map((d) => [d.country_code, d.country_ko])).entries());
-  const dests = data.dests.filter((d) => country === "all" || d.country_code === country);
   const cell = (d: Destination, m: number) => data.rows.find((r) => r.destination_id === d.id && r.month === m);
+  // 권역은 자료에 있는 것만, 가까운 순서로
+  const zones = ZONES.filter((z) => data.dests.some((d) => d.region === z));
+  const dests = data.dests
+    .filter((d) => (zone === "all" || d.region === zone) && (!liveaboard || d.product_type === "LIVEABOARD"))
+    .sort((a, b) => (sortNow ? (cell(b, nowMonth)?.dive_quality ?? 0) - (cell(a, nowMonth)?.dive_quality ?? 0) : 0) || a.sort_order - b.sort_order);
   const purposeLabel = PURPOSES.find((p) => p.key === purpose)?.label;
   const selDest = sel ? data.dests.find((d) => d.id === sel.destId) ?? null : null;
 
@@ -125,10 +131,16 @@ export const WhenToDive = () => {
       <p className="text-sm text-muted-foreground">진할수록 그 달 다이빙하기 좋아요. 칸을 누르면 그 달 출발 투어가 보여요.</p>
 
       <div className="flex flex-wrap gap-1.5">
-        {[["all", "전체"] as const, ...countries].map(([code, label]) => (
-          <button key={code} type="button" onClick={() => setCountry(code)}
-            className={cn("rounded-full border px-3 py-1 text-xs", country === code ? "border-primary bg-primary text-primary-foreground" : "border-border")}>{label}</button>
+        {["all", ...zones].map((z) => (
+          <button key={z} type="button" onClick={() => setZone(z)}
+            className={cn("rounded-full border px-3 py-1 text-xs", zone === z ? "border-primary bg-primary text-primary-foreground" : "border-border")}>{z === "all" ? `전체 ${data.dests.length}곳` : z}</button>
         ))}
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        <button type="button" onClick={() => setLiveaboard(!liveaboard)}
+          className={cn("rounded-full border px-3 py-1 text-xs", liveaboard ? "border-primary bg-primary/15 font-semibold" : "border-border")}>리브어보드</button>
+        <button type="button" onClick={() => setSortNow(!sortNow)}
+          className={cn("rounded-full border px-3 py-1 text-xs", sortNow ? "border-primary bg-primary/15 font-semibold" : "border-border")}>{nowMonth}월에 좋은 순</button>
         <span className="mx-1 w-px bg-border" />
         {PURPOSES.map((p) => (
           <button key={p.key} type="button" onClick={() => setPurpose(purpose === p.key ? null : p.key)}
@@ -145,10 +157,12 @@ export const WhenToDive = () => {
             </tr>
           </thead>
           <tbody>
+            {dests.length === 0 && <tr><td colSpan={13} className="p-6 text-center text-muted-foreground">조건에 맞는 목적지가 없어요.</td></tr>}
             {dests.map((d) => (
               <tr key={d.id}>
-                <th className="sticky left-0 z-10 whitespace-nowrap bg-card px-2 text-left font-semibold">
-                  <Link to={`/when-to-dive/${d.country_code.toLowerCase()}/${d.slug}`} className="hover:underline">{d.name_ko}</Link>
+                <th className="sticky left-0 z-10 bg-card px-2 text-left font-semibold">
+                  <Link to={`/when-to-dive/${d.country_code.toLowerCase()}/${d.slug}`} title={d.name_ko} className="block max-w-[8.5rem] truncate hover:underline">{d.name_ko.replace(/ \(.*\)$/, "")}</Link>
+                  <span className="block max-w-[8.5rem] truncate text-[11px] font-normal text-muted-foreground">{d.country_ko}{d.product_type === "LIVEABOARD" ? " · 리브어보드" : ""}</span>
                 </th>
                 {MONTHS.map((m) => {
                   const r = cell(d, m);
