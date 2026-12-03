@@ -119,7 +119,7 @@ D.forEach(([slug, name, cc, country, zone, type, kw, q, t, vis, best, peak, off,
     const sp = Object.entries(special).filter(([k]) => inRange(m, k)).map(([, v]) => v);
     const ca = Object.entries(caution).filter(([k]) => inRange(m, k)).map(([, v]) => v);
     const base = qq >= 4 ? peak : qq <= 2 ? (off || peak) : (off ? `괜찮은 편 — ${off}` : peak);
-    const headline = (sp.length ? `${sp[0]} · ${base}` : base).slice(0, 80);
+    const headline = (sp.length ? sp[0] : base).slice(0, 80); // 특별한 달은 그 설명만 — 기본 설명을 붙이면 말이 겹친다
     const visMin = qq <= 2 ? Math.max(1, Math.round(vmin * 0.7)) : vmin;
     const visMax = qq <= 2 ? Math.round(vmax * 0.8) : vmax;
     out.push(`insert into public.season_calendar (destination_id, month, dive_quality, water_temp_min, water_temp_max, visibility_min, visibility_max, best_for, headline, caution, note, confidence, data_source, verified_at) select id, ${m}, ${qq}, ${t[m - 1] - 1}, ${t[m - 1] + 1}, ${visMin}, ${visMax}, ${esc(best)}, ${esc(headline)}, ${ca.length ? esc(ca.join(" · ").slice(0, 120)) : "null"}, ${esc(note)}, 'ROUGH', ${esc(dataSource)}, current_date from public.destinations where slug = ${esc(slug)};`);
