@@ -73,7 +73,6 @@ export default function DivePointPage() {
       <section className="dv-hero">
         <img src={point.image} alt={`${point.region} 다이빙`} fetchPriority="high" onError={handleImageFallback} />
         <div className="dv-wrap">
-          <p className="dv-eyebrow light">{country ?? "다이빙 포인트 가이드"}</p>
           <h1>{point.region} 다이빙</h1>
           <p className="dv-hook">{point.hook}</p>
           {season && <span className="dv-season">추천 시기 · {season}</span>}

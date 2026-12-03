@@ -61,7 +61,7 @@ export function divePointStaticHtml(point: DivePoint): string {
     .join("");
 
   return `<div class="dv">${bar("/dive", "← 다이빙 포인트 가이드")}
-<section class="dv-hero"><img src="${esc(point.image)}" alt="${esc(point.region)} 다이빙" fetchpriority="high" /><div class="dv-wrap"><p class="dv-eyebrow light">${esc(country ?? "다이빙 포인트 가이드")}</p><h1>${esc(point.region)} 다이빙</h1><p class="dv-hook">${esc(point.hook)}</p>${season ? `<span class="dv-season">추천 시기 · ${esc(season)}</span>` : ""}</div></section>
+<section class="dv-hero"><img src="${esc(point.image)}" alt="${esc(point.region)} 다이빙" fetchpriority="high" /><div class="dv-wrap"><h1>${esc(point.region)} 다이빙</h1><p class="dv-hook">${esc(point.hook)}</p>${season ? `<span class="dv-season">추천 시기 · ${esc(season)}</span>` : ""}</div></section>
 <main class="dv-wrap"><dl class="dv-facts">${facts}</dl>
 <section class="dv-sec"><h2>${esc(point.region)}, 이런 바다입니다</h2><p class="dv-lead">${esc(point.oneLiner)}</p><p class="dv-p">${esc(point.detail)}</p>${point.special ? '<p class="dv-note">⚠️ 민물·동굴·화산호수·아이스 등 특수 다이빙입니다. 일반 오픈워터 자격만으로는 참여가 제한될 수 있고, 케이브·드라이슈트·아이스 다이빙 등 별도 교육과 장비가 필요할 수 있습니다.</p>' : ""}</section>
 <section class="dv-sec"><h2>대표 다이빙 포인트</h2><ol class="dv-points">${points}</ol></section>
@@ -75,7 +75,7 @@ ${sameSeason.length ? `<section class="dv-sec"><h2>같은 시기에 좋은 다�
 export function diveIndexStaticHtml(): string {
   const points = allDivePoints();
   return `<div class="dv">${bar("/", "← 홈")}
-<section class="dv-index-head"><div class="dv-wrap"><p class="dv-eyebrow light">DIVE POINT GUIDE</p><h1>언제, 어디로 다이빙을 떠날까요</h1><p>국내외 다이빙 포인트 ${points.length}곳의 시즌·해양생물·추천 레벨을 정리했습니다. 수온·시야는 출처를 확인한 지역만 보여드립니다. 떠나고 싶은 달을 고르면 그때 좋은 바다만 모아 보여드립니다.</p></div></section>
+<section class="dv-index-head"><div class="dv-wrap"><h1>언제, 어디로 다이빙을 떠날까요</h1><p>국내외 다이빙 포인트 ${points.length}곳의 시즌·해양생물·추천 레벨을 정리했습니다. 수온·시야는 출처를 확인한 지역만 보여드립니다. 떠나고 싶은 달을 고르면 그때 좋은 바다만 모아 보여드립니다.</p></div></section>
 <nav class="dv-months" aria-label="월 선택"><div class="dv-wrap"><div class="dv-chips"><a href="/dive" class="on">전체</a>${MONTH_LABELS.map((l, m) => `<a href="/dive?month=${m + 1}">${l}</a>`).join("")}</div></div></nav>
 <main class="dv-wrap"><p class="dv-count">전체 ${points.length}곳</p><div class="dv-grid">${points.map((p) => card(p, "h2")).join("")}</div>
 <p class="dv-disclaimer">${esc(DISCLAIMER)}</p></main></div>`;
