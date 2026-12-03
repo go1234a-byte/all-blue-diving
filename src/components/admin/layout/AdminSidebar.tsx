@@ -19,6 +19,9 @@ import {
   ClipboardCheck,
   Briefcase,
   LogOut,
+  BellRing,
+  CalendarRange,
+  Plane,
 } from "lucide-react";
 import {
   Sidebar,
@@ -49,6 +52,9 @@ const MENU_ITEMS = [
   { to: "/admin/notifications", label: "알림 관리", icon: Bell, end: false },
   { to: "/admin/notices", label: "공지 관리", icon: Megaphone, end: false },
   { to: "/admin/coupons", label: "쿠폰 관리", icon: Ticket, end: false },
+  { to: "/admin/waitlist", label: "자리 알림 대기", icon: BellRing, end: false },
+  { to: "/admin/season", label: "시즌 캘린더", icon: CalendarRange, end: false },
+  { to: "/admin/flights", label: "강사 항공편", icon: Plane, end: false },
   { to: "/admin/analytics", label: "통계 분석", icon: BarChart3, end: false },
   { to: "/admin/settings", label: "시스템 설정", icon: Settings, end: false },
   { to: "/admin/manual", label: "운영 매뉴얼", icon: BookOpen, end: false },

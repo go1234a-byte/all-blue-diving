@@ -53,6 +53,12 @@ import AdminMorePage from "./pages/admin/AdminMorePage";
 import AdminQaChecklistPage from "./pages/admin/AdminQaChecklistPage";
 import AdminTourCancellationClaimsPage from "./pages/admin/AdminTourCancellationClaimsPage";
 import AdminBusinessInquiriesPage from "./pages/admin/AdminBusinessInquiriesPage";
+import AdminWaitlistPage from "./pages/admin/AdminWaitlistPage";
+import AdminSeasonPage from "./pages/admin/AdminSeasonPage";
+import AdminFlightsPage from "./pages/admin/AdminFlightsPage";
+import MyWaitlist from "./pages/MyWaitlist";
+import WaitlistClaim from "./pages/WaitlistClaim";
+import { WhenToDive, WhenToDiveDestination } from "./pages/WhenToDive";
 // 다이빙 포인트 가이드는 빌드 시 정적 HTML로도 미리 그려 둔다 — lazy로 두면 JS가 뜨는 순간
 // 그 정적 내용이 "불러오는 중..."으로 잠깐 바뀌므로 즉시 로드한다(데이터는 홈과 공유라 가볍다).
 import DiveGuideIndex from "./pages/DiveGuideIndex";
@@ -74,6 +80,8 @@ export const routers = [
       { path: "dive", name: "dive-guide", element: <DiveGuideIndex /> },
       { path: "dive/:id", name: "dive-point", element: <DivePointPage /> },
       { path: "tour/:tourId", name: "tour-detail", element: <TourDetail /> },
+      { path: "when-to-dive", name: "when-to-dive", element: <WhenToDive /> },
+      { path: "when-to-dive/:country/:slug", name: "when-to-dive-destination", element: <WhenToDiveDestination /> },
       { path: "checkout/:tourId", name: "checkout", element: <Checkout /> },
       { path: "payment/success", name: "payment-success", element: <PaymentSuccess /> },
       { path: "payment/fail", name: "payment-fail", element: <PaymentFail /> },
@@ -83,6 +91,8 @@ export const routers = [
         element: <RequireRole allow={["public", "instructor", "admin"]} />,
         children: [
           { path: "my-bookings", name: "my-bookings", element: <MyBookings /> },
+          { path: "me/waitlist", name: "my-waitlist", element: <MyWaitlist /> },
+          { path: "waitlist/:id/claim", name: "waitlist-claim", element: <WaitlistClaim /> },
           { path: "chat", name: "chat", element: <ChatList /> },
           { path: "chat/:tourId", name: "chat-tour", element: <ChatRoom /> },
           { path: "mypage", name: "mypage", element: <MyPage /> },
@@ -134,6 +144,9 @@ export const routers = [
               { path: "activity", name: "admin-activity", element: <AdminActivityPage /> },
               { path: "notices", name: "admin-notices", element: <AdminNoticesPage /> },
               { path: "coupons", name: "admin-coupons", element: <AdminCouponsPage /> },
+              { path: "waitlist", name: "admin-waitlist", element: <AdminWaitlistPage /> },
+              { path: "season", name: "admin-season", element: <AdminSeasonPage /> },
+              { path: "flights", name: "admin-flights", element: <AdminFlightsPage /> },
               { path: "analytics", name: "admin-analytics", element: <AdminAnalyticsPage /> },
               { path: "settings", name: "admin-settings", element: <AdminSettingsPage /> },
               { path: "manual", name: "admin-manual", element: <AdminManualPage /> },

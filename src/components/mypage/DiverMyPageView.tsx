@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CalendarCheck, ChevronRight, Lock, MessageCircleQuestion, User } from "lucide-react";
+import { BellRing, Waves, CalendarCheck, ChevronRight, Lock, MessageCircleQuestion, User } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DiverProfileEditCard } from "@/components/mypage/DiverProfileEditCard";
 import { DiverSafetyProfileCard } from "@/components/mypage/DiverSafetyProfileCard";
@@ -77,6 +77,24 @@ export function DiverMyPageView() {
         >
           <CalendarCheck className="h-4 w-4 shrink-0 text-primary" />
           <span className="flex-1">내 예약 내역 보기</span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </Link>
+        <div className="border-t border-border" />
+        <Link
+          to="/me/waitlist"
+          className="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary/40"
+        >
+          <BellRing className="h-4 w-4 shrink-0 text-primary" />
+          <span className="flex-1">자리 알림 대기</span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </Link>
+        <div className="border-t border-border" />
+        <Link
+          to="/when-to-dive"
+          className="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary/40"
+        >
+          <Waves className="h-4 w-4 shrink-0 text-primary" />
+          <span className="flex-1">언제 갈까? 시즌 캘린더</span>
           <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
         </Link>
         <div className="border-t border-border" />

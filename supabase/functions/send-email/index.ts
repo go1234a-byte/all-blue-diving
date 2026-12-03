@@ -41,6 +41,9 @@ function renderHtml(subject: string, body: string): string {
 
 /** 호출자 JWT로 can_notify_profile을 불러, 이 대상에게 보낼 자격이 있는지 확인한다(관리자·본인·예약 상대). */
 async function callerCanNotify(req: Request, target: string): Promise<boolean> {
+  // 서버 함수끼리(notify-dispatch → 여기) 부를 때는 서비스 롤 키로 온다 — 그때는 대상 검사 없이 보낸다.
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (serviceKey && req.headers.get("Authorization") === `Bearer ${serviceKey}`) return true;
   const supabaseAsCaller = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_ANON_KEY") ?? "", {
     global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
   });

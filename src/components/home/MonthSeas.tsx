@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { DIVE_POINTS, GUIDE_BY_MONTH, type DivePoint } from "@/content/divePointGuide";
 import { handleImageFallback } from "@/lib/image";
@@ -35,7 +36,7 @@ export function MonthSeas({ tours, onOpenDetail, onOpenAll }: Props) {
       <div className="wrap">
         <div className="ab-seas-head">
           <h2 id="ab-seas-h">{month + 1}월에 가기 좋은 바다</h2>
-          <p>월별 시즌 가이드에 지금 모집 중인 투어 수를 붙였어요. 바다를 누르면 생물·레벨·가는 길이 열려요.</p>
+          <p>월별 시즌 가이드에 지금 모집 중인 투어 수를 붙였어요. 바다를 누르면 생물·레벨·가는 길이 열려요. <Link to="/when-to-dive" style={{ textDecoration: "underline" }}>12달 한눈에 보기</Link></p>
         </div>
         <div className="ab-seas-grid">
           <figure className="ab-seas-ph">

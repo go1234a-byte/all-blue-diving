@@ -643,6 +643,7 @@ export default function Landing() {
           ) : (
             <>
               <Link to="/">홈</Link>
+              <Link to="/when-to-dive">언제 갈까</Link>
               <Link to="/auth">로그인</Link>
             </>
           )}
@@ -932,6 +933,7 @@ export default function Landing() {
             <Link to="/" className="ab-brand">ALL BLUE <span>올블루</span></Link>
             <div className="ab-foot-links">
               <Link to="/dive">다이빙 포인트 가이드</Link>
+              <Link to="/when-to-dive">언제 갈까? 시즌 캘린더</Link>
               <a href="#tours">투어</a>
               <a href="#instructors">강사</a>
               <Link to="/business-inquiry">기업·단체 문의</Link>

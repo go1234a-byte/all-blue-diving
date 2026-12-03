@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import {
+  BellRing,
+  CalendarRange,
+  Plane,
   BarChart3,
   Ban,
   BookOpen,
@@ -35,6 +38,9 @@ const MORE_ITEMS = [
   { to: "/admin/notifications", label: "알림 관리", icon: Bell },
   { to: "/admin/notices", label: "공지 관리", icon: Megaphone },
   { to: "/admin/coupons", label: "쿠폰 관리", icon: Ticket },
+  { to: "/admin/waitlist", label: "자리 알림 대기", icon: BellRing },
+  { to: "/admin/season", label: "시즌 캘린더", icon: CalendarRange },
+  { to: "/admin/flights", label: "강사 항공편", icon: Plane },
   { to: "/admin/analytics", label: "통계 분석", icon: BarChart3 },
   { to: "/admin/settings", label: "시스템 설정", icon: Settings },
   { to: "/admin/manual", label: "운영 매뉴얼", icon: BookOpen },

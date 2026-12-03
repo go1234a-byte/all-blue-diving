@@ -15,7 +15,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TourGallery } from "@/components/tour/TourGallery";
 import { InstructorTrustCard } from "@/components/tour/InstructorTrustCard";
-import { TourFlightInfoCard } from "@/components/tour/TourFlightInfoCard";
+import { TourFlightsBlock } from "@/components/tour/TourFlightsBlock";
+import { WaitlistButton } from "@/components/waitlist/WaitlistButton";
+import { SeasonHint } from "@/components/season/SeasonHint";
 import { DiveCenterCard } from "@/components/tour/DiveCenterCard";
 import { TourCenterCard } from "@/components/tour/TourCenterCard";
 import { InclusionsExclusionsCard } from "@/components/tour/InclusionsExclusionsCard";
@@ -148,6 +150,8 @@ const TourDetail = () => {
   const isOwnTour = Boolean(currentInstructorId) && tour.instructorId === currentInstructorId;
   const isBookingBlocked = isSample || isOwnTour || Boolean(tour.adminStatus) || tour.status === "closed" || isFull;
   const alreadyBooked = Boolean(myBooking);
+  // 정원만 찼고 다른 막힘 사유가 없으면 "예약 불가" 대신 취소 자리 알림을 받는다.
+  const canWait = isFull && !isSample && !isOwnTour && !tour.adminStatus && tour.status !== "closed" && !alreadyBooked;
   const departureConfirmed = isDepartureConfirmed(tour, confirmedCount);
   const seats = seatState(tour, confirmedCount);
   // 상세 고정 탭 — 실제로 화면에 그려지는 섹션만 넣는다.
@@ -260,7 +264,7 @@ const TourDetail = () => {
       <main className="mx-auto w-full max-w-md px-4 py-5 md:grid md:max-w-6xl md:grid-cols-[minmax(0,1fr)_360px] md:items-start md:gap-8 md:px-6 md:py-8">
        <div className="space-y-6">
         {isBookingBlocked && (
-          <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+          <div className={cn("flex items-start gap-2 rounded-xl border p-3 text-sm", canWait ? "border-primary/30 bg-primary/10 text-foreground" : "border-destructive/30 bg-destructive/10 text-destructive")}>
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               {tour.adminStatus === "suspended"
@@ -269,6 +273,8 @@ const TourDetail = () => {
                 ? "관리자 검토로 보류중인 투어입니다. 검토가 끝날 때까지 예약을 받을 수 없습니다."
                 : tour.cancelledAt
                 ? "취소된 투어입니다. 예약을 받을 수 없습니다."
+                : canWait
+                ? "정원이 다 찼어요. 취소 자리가 나면 순서대로 알려드려요."
                 : "모집이 마감된 투어입니다. 더 이상 예약을 받을 수 없습니다."}
             </span>
           </div>
@@ -333,6 +339,7 @@ const TourDetail = () => {
             <CalendarDays className="h-4 w-4" />
             {formatDateRangeKR(tour.startDate, tour.endDate)}
           </div>
+          <SeasonHint text={`${tour.title} ${tour.country} ${tour.site}`} startDate={tour.startDate} />
           {(tour.meetingPoint || tour.meetingTime) && (
             <div className="col-span-2 flex items-start gap-2 border-t border-primary/20 pt-2 text-muted-foreground">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
@@ -450,7 +457,7 @@ const TourDetail = () => {
         </div>
 
         {/* 1-1) 항공편 정보 (강사가 입력한 경우에만 노출) */}
-        <TourFlightInfoCard flightInfo={tour.flightInfo} />
+        <TourFlightsBlock tourId={tour.id} fallback={tour.flightInfo} />
 
         {/* 2) 투어 소개 */}
         <div id="tab-intro" className="scroll-mt-28 space-y-2 rounded-xl border border-border bg-card p-4">
@@ -558,6 +565,9 @@ const TourDetail = () => {
                 모집 마감일: {formatDateKR(tour.recruitmentDeadline)}까지
               </div>
             </div>
+            {canWait ? (
+              <WaitlistButton tourId={tour.id} isLoggedIn={isLoggedIn} />
+            ) : (
             <Button
               variant="cta"
               size="lg"
@@ -567,6 +577,7 @@ const TourDetail = () => {
             >
               {isSample ? "예시 투어" : isBookingBlocked ? "예약 불가" : alreadyBooked ? "이미 예약함" : "예약하기"}
             </Button>
+            )}
           </div>
         </aside>
         <BusinessFooter />
@@ -585,9 +596,13 @@ const TourDetail = () => {
           </div>
           {!isBookingBlocked && !alreadyBooked && <PartySizeStepper value={party} max={maxParty} onChange={setPartySize} />}
         </div>
+        {canWait ? (
+          <WaitlistButton tourId={tour.id} isLoggedIn={isLoggedIn} />
+        ) : (
         <Button variant="cta" size="lg" className="w-full" onClick={handleBookNow} disabled={isBookingBlocked || alreadyBooked}>
           {isSample ? "예시 투어" : isBookingBlocked ? "예약 불가" : alreadyBooked ? "이미 예약함" : "예약하기"}
         </Button>
+        )}
       </div>
     </div>
   );

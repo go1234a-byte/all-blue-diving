@@ -4,6 +4,7 @@ import { AppHeader } from "@/components/layout/AppHeader";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { TourEditForm } from "@/components/instructor/TourEditForm";
 import { TourCancelByInstructorCard } from "@/components/instructor/TourCancelByInstructorCard";
+import { FlightEditor } from "@/components/tour/FlightEditor";
 import { useAppData } from "@/contexts/AppDataContext";
 import { useRole } from "@/contexts/RoleContext";
 
@@ -35,6 +36,15 @@ const TourEditPage = () => {
           <p className="py-10 text-center text-sm text-muted-foreground">투어 정보를 찾을 수 없습니다.</p>
         )}
         {tour && <TourEditForm tour={tour} />}
+        {tour && (
+          <section id="flights" className="scroll-mt-20 space-y-3 rounded-xl border border-border bg-card p-4">
+            <div>
+              <h2 className="text-base font-bold">내가 타는 항공편</h2>
+              <p className="text-xs text-muted-foreground">적어 두면 참가자가 같은 편을 쉽게 찾고, 도착 시각으로 공항 픽업 시간이 자동으로 나와요. 바꾸면 예약한 분들께 알림이 가요.</p>
+            </div>
+            <FlightEditor tourId={tour.id} tourStartDate={tour.startDate} />
+          </section>
+        )}
         {tour && <TourCancelByInstructorCard tour={tour} />}
       </main>
       <BottomNav />
