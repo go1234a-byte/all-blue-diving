@@ -85,7 +85,7 @@ function MonthCard({ dest, row, month }: { dest: Destination; row: SeasonRow | u
           {row.headline && <p className="text-sm font-medium">{row.headline}</p>}
           {row.caution && <p className="text-sm text-warning-foreground">주의: {row.caution}</p>}
           <p className="text-[11px] text-muted-foreground">
-            자료 수준: {CONFIDENCE_LABEL[row.confidence]}{row.data_source ? ` · ${row.data_source}` : ""}{isSeasonStale(row) ? " · 1년 넘게 다시 확인하지 않은 자료예요" : ""}
+            자료 수준: {CONFIDENCE_LABEL[row.confidence]}{row.data_source ? ` · ${row.data_source}` : ""}{row.confidence === "OFFICIAL" ? " · 위성은 수면 온도라 물속은 1~3°C 낮을 수 있어요" : ""}{isSeasonStale(row) ? " · 1년 넘게 다시 확인하지 않은 자료예요" : ""}
           </p>
         </>
       )}
@@ -214,7 +214,7 @@ export const WhenToDiveDestination = () => {
     <Shell>
       <Link to="/when-to-dive" className="text-xs text-muted-foreground underline">← 시즌 캘린더</Link>
       <h1 className="text-xl font-bold">{dest.name_ko} 다이빙, 언제 갈까?</h1>
-      <p className="text-sm text-muted-foreground">{dest.country_ko}{dest.region ? ` · ${dest.region}` : ""}</p>
+      <p className="text-sm text-muted-foreground">{dest.country_ko}{dest.region && dest.region !== dest.country_ko ? ` · ${dest.region}` : ""}{dest.product_type === "LIVEABOARD" ? " · 리브어보드" : ""}</p>
       {best.length > 0 && <p className="text-sm">추천 달: <b>{best.map((r) => `${r.month}월`).join(", ")}</b></p>}
       <div className="overflow-x-auto rounded-xl border border-border bg-card">
         <table className="w-full text-sm">
@@ -226,10 +226,10 @@ export const WhenToDiveDestination = () => {
               const r = rows.find((x) => x.month === m);
               return (
                 <tr key={m} className="border-t border-border">
-                  <td className="p-2 font-medium">{m}월</td>
-                  <td className="p-2">{r?.dive_quality ? <span className={cn("rounded px-2 py-0.5 text-xs", CELL[r.dive_quality])}>{QUALITY_LABEL[r.dive_quality]}</span> : <span className="text-muted-foreground">-</span>}</td>
-                  <td className="p-2">{r?.water_temp_min != null ? `${r.water_temp_min}~${r.water_temp_max ?? r.water_temp_min}°C` : "-"}</td>
-                  <td className="p-2">{r?.visibility_min != null ? `${r.visibility_min}~${r.visibility_max ?? r.visibility_min}m` : "-"}</td>
+                  <td className="whitespace-nowrap p-2 font-medium">{m}월</td>
+                  <td className="p-2">{r?.dive_quality ? <span className={cn("whitespace-nowrap rounded px-2 py-0.5 text-xs", CELL[r.dive_quality])}>{QUALITY_LABEL[r.dive_quality]}</span> : <span className="text-muted-foreground">-</span>}</td>
+                  <td className="whitespace-nowrap p-2">{r?.water_temp_min != null ? `${r.water_temp_min}~${r.water_temp_max ?? r.water_temp_min}°C` : "-"}</td>
+                  <td className="whitespace-nowrap p-2">{r?.visibility_min != null ? `${r.visibility_min}~${r.visibility_max ?? r.visibility_min}m` : "-"}</td>
                   <td className="p-2 text-muted-foreground">{r?.headline ?? ""}{r?.caution ? ` · 주의: ${r.caution}` : ""}</td>
                 </tr>
               );
@@ -237,7 +237,7 @@ export const WhenToDiveDestination = () => {
           </tbody>
         </table>
       </div>
-      <p className="text-[11px] text-muted-foreground">자료 수준: {rows[0] ? CONFIDENCE_LABEL[rows[0].confidence] : "-"} · 현지 사정에 따라 달라질 수 있어요.</p>
+      <p className="text-[11px] text-muted-foreground">자료 수준: {rows[0] ? CONFIDENCE_LABEL[rows[0].confidence] : "-"}{rows[0]?.data_source ? ` · ${rows[0].data_source}` : ""} · 위성 수온은 수면 기준이고, 현지 사정에 따라 달라질 수 있어요.</p>
       <h2 className="pt-2 text-base font-bold">예약할 수 있는 {dest.name_ko} 투어</h2>
       <TourRows dest={dest} month={null} />
     </Shell>

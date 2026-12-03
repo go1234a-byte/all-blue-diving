@@ -55,7 +55,7 @@ export const waitlistApi = {
 export interface Destination { id: string; slug: string; country_code: string; country_ko: string; region: string | null; name_ko: string; name_en: string | null; product_type: "DAYBOAT" | "LIVEABOARD" | "RESORT"; match_keywords: string[]; is_active: boolean; sort_order: number }
 export interface SeasonRow { id?: string; destination_id: string; month: number; dive_quality: number | null; water_temp_min: number | null; water_temp_max: number | null; visibility_min: number | null; visibility_max: number | null; best_for: string | null; headline: string | null; caution: string | null; note?: string | null; confidence: "OFFICIAL" | "OPERATOR" | "ROUGH"; data_source: string | null; verified_at: string | null }
 
-export const CONFIDENCE_LABEL: Record<SeasonRow["confidence"], string> = { OFFICIAL: "공식 자료", OPERATOR: "직접 다녀옴", ROUGH: "대략" };
+export const CONFIDENCE_LABEL: Record<SeasonRow["confidence"], string> = { OFFICIAL: "수온 공식 관측", OPERATOR: "직접 다녀옴", ROUGH: "대략" };
 export const PURPOSES: { key: string; label: string }[] = [
   { key: "scuba", label: "스쿠버" }, { key: "freedive", label: "프리다이빙" }, { key: "snorkel", label: "스노클" }, { key: "beginner", label: "초보" },
   { key: "big", label: "대형어" }, { key: "macro", label: "마크로" },
