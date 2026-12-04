@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { waitlistApi, type TourWaitState } from "@/lib/featureApi";
+import { track } from "@/lib/track";
 
 /** 정원이 찬 투어에서 "예약 불가" 대신 보여주는 취소 자리 알림 버튼. */
 export function WaitlistButton({ tourId, isLoggedIn, source = "tour_detail", className }: { tourId: string; isLoggedIn: boolean; source?: "tour_detail" | "season_calendar"; className?: string }) {
@@ -34,6 +35,7 @@ export function WaitlistButton({ tourId, isLoggedIn, source = "tour_detail", cla
     try {
       const r = await waitlistApi.join(tourId, channel, source);
       setJoined(r.position);
+      track("waitlist_join", { tour_id: tourId });
       load();
     } catch (e) {
       toast({ title: "대기 등록을 못 했어요", description: (e as Error).message, variant: "destructive" });

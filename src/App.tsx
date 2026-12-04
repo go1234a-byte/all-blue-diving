@@ -12,6 +12,7 @@ import { RoleProvider } from "@/contexts/RoleContext";
 import { AppDataProvider } from "@/contexts/AppDataContext";
 import { SplashScreen } from "@/components/SplashScreen";
 import { handleOAuthDeepLink } from "@/lib/nativeOAuth";
+import { initTracking, trackPageView } from "@/lib/track";
 import { toast } from "@/hooks/use-toast";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,11 @@ const SPLASH_SESSION_KEY = "allblue-splash-shown";
 
 const App = () => {
   const router = createBrowserRouter(routers);
+
+  useEffect(() => {
+    initTracking();
+    return router.subscribe(() => trackPageView());
+  }, [router]);
 
   // 안드로이드 패키징(Capacitor) 전용: 기본 동작은 하드웨어 뒤로가기를 누르면 앱 내
   // 이동 기록(canGoBack)과 무관하게 무조건 앱이 종료/백그라운드로 내려간다 — 리스너를

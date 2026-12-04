@@ -4,6 +4,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useRole } from "@/contexts/RoleContext";
 import { useToast } from "@/hooks/use-toast";
+import { track } from "@/lib/track";
 import {
   getPushSubscriptionStatus,
   isPushConfigured,
@@ -39,6 +40,7 @@ export function PushNotificationToggle() {
         const result = await subscribeToPush(profile.id);
         if (result.success) {
           setEnabled(true);
+          track("push_enable");
           toast({ title: "푸시 알림이 활성화되었습니다" });
         } else {
           toast({ title: "푸시 알림을 켤 수 없습니다", description: result.reason, variant: "destructive" });

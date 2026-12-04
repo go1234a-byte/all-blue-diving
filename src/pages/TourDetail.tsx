@@ -1,6 +1,6 @@
 import { BusinessFooter } from "@/components/layout/BusinessFooter";
 import { usePageMeta, toDescription } from "@/hooks/usePageMeta";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TourSummaryStrip } from "@/components/tour/TourSummaryStrip";
 import { TourNotice } from "@/components/tour/TourNotice";
 import { ReviewPhotoStrip } from "@/components/tour/ReviewPhotoStrip";
@@ -37,6 +37,7 @@ import { stripLeadingLabel, tourLevelLabel, isDepartureConfirmed } from "@/lib/t
 import { ACTIVITY_LABEL, ACTIVITY_BADGE_CLASS } from "@/lib/activityBadge";
 import { shareOrCopyLink } from "@/lib/share";
 import { useSampleLock } from "@/hooks/useSampleLock";
+import { track } from "@/lib/track";
 
 const TourDetail = () => {
   const { tourId } = useParams();
@@ -63,6 +64,10 @@ const TourDetail = () => {
   const [partySize, setPartySize] = useState(1);
 
   const tour = tourId ? getTourById(tourId) : undefined;
+  const tourIdForTracking = tour?.id;
+  useEffect(() => {
+    if (tourIdForTracking) track("view_tour", { content_ids: [tourIdForTracking], content_type: "product" });
+  }, [tourIdForTracking]);
   const instructor = tour ? getInstructorById(tour.instructorId) : undefined;
   const diveCenter = tour ? getDiveCenterByInstructorId(tour.instructorId) : undefined;
   const center = tour?.centerId ? getCenterById(tour.centerId) : undefined;

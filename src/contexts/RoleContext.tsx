@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { trackSignUpOnce } from "@/lib/track";
 import { useToast } from "@/hooks/use-toast";
 
 export type MasterRole = "public" | "instructor" | "admin";
@@ -77,6 +78,7 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     const { data: authListener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       const nextUserId = nextSession?.user?.id ?? null;
       setSession(nextSession);
+      if (_event === "SIGNED_IN" && nextSession?.user) trackSignUpOnce(nextSession.user);
       if (!nextSession) {
         setProfile(null);
         setAuthLoading(false);
