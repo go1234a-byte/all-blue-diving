@@ -81,6 +81,19 @@ export function matchDestination<D extends Pick<Destination, "match_keywords" | 
   return dests.find((d) => [d.name_ko, ...d.match_keywords].some((k) => k && t.includes(k.toLowerCase()))) ?? null;
 }
 
+/** 새 투어 알림: 목적지 구독(본인 것만 보임). 투어가 모집을 시작하면 DB 트리거가 알림을 넣는다. */
+export const destAlertApi = {
+  has: async (destId: string) => ((await db.from("destination_alerts").select("destination_id").eq("destination_id", destId).order("created_at")).data ?? []).length > 0,
+  add: async (destId: string) => {
+    const { error } = await db.from("destination_alerts").insert({ destination_id: destId });
+    if (error && !/duplicate/i.test(error.message)) throw new Error(error.message);
+  },
+  remove: async (destId: string) => {
+    const { error } = await db.from("destination_alerts").delete().eq("destination_id", destId);
+    if (error) throw new Error(error.message);
+  },
+};
+
 /** 시즌 표는 작고 자주 바뀌지 않으니 한 번만 받아 둔다. */
 let seasonCache: Promise<{ dests: Destination[]; rows: SeasonRow[] }> | null = null;
 export const loadSeason = (fresh = false) => {

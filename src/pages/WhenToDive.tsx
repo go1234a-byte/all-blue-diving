@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Bell, BellOff } from "lucide-react";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { BusinessFooter } from "@/components/layout/BusinessFooter";
 import { Button } from "@/components/ui/button";
 import { WaitlistButton } from "@/components/waitlist/WaitlistButton";
 import { useAppData } from "@/contexts/AppDataContext";
+import { useToast } from "@/hooks/use-toast";
+import { track } from "@/lib/track";
 import { useRole } from "@/contexts/RoleContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useSampleLock } from "@/hooks/useSampleLock";
@@ -14,7 +17,7 @@ import { formatKRW } from "@/lib/pricing";
 import { isTourBookable } from "@/lib/tourBooking";
 import { cn } from "@/lib/utils";
 import {
-  CONFIDENCE_LABEL, PURPOSES, QUALITY_LABEL, isSeasonStale, loadSeason, matchDestination,
+  CONFIDENCE_LABEL, PURPOSES, destAlertApi, QUALITY_LABEL, isSeasonStale, loadSeason, matchDestination,
   type Destination, type SeasonRow,
 } from "@/lib/featureApi";
 
@@ -49,7 +52,12 @@ function TourRows({ dest, month }: { dest: Destination; month: number | null }) 
   const list = useMatchingTours(dest, month);
   const { isLoggedIn } = useRole();
   const navigate = useNavigate();
-  if (list.length === 0) return <p className="text-sm text-muted-foreground">{month ? `${month}월` : "앞으로"} 출발하는 {dest.name_ko} 투어가 아직 없어요.</p>;
+  if (list.length === 0) return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <p className="text-sm text-muted-foreground">{month ? `${month}월` : "앞으로"} 출발하는 {dest.name_ko} 투어가 아직 없어요.</p>
+      <DestAlertButton dest={dest} />
+    </div>
+  );
   return (
     <div className="space-y-2">
       {list.map(({ t, full }) => (
@@ -64,6 +72,46 @@ function TourRows({ dest, month }: { dest: Destination; month: number | null }) 
         </div>
       ))}
     </div>
+  );
+}
+
+/** 투어가 없는 목적지에서 "새 투어 나오면 알림" 켜고 끄기. */
+function DestAlertButton({ dest }: { dest: Destination }) {
+  const { isLoggedIn } = useRole();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { toast } = useToast();
+  const [on, setOn] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (isLoggedIn) destAlertApi.has(dest.id).then(setOn).catch(() => setOn(false));
+  }, [isLoggedIn, dest.id]);
+
+  const click = async () => {
+    if (!isLoggedIn) return navigate("/auth", { state: { returnTo: pathname, reason: "tour_alert" } });
+    setBusy(true);
+    try {
+      if (on) {
+        await destAlertApi.remove(dest.id);
+        setOn(false);
+      } else {
+        await destAlertApi.add(dest.id);
+        setOn(true);
+        track("tour_alert_join", { destination: dest.slug });
+        toast({ title: `${dest.name_ko} 새 투어가 열리면 알려드릴게요`, description: "앱 알림과 이메일로 보내드려요." });
+      }
+    } catch (e) {
+      toast({ title: "알림 설정을 못 했어요", description: (e as Error).message, variant: "destructive" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Button size="sm" variant={on ? "outline" : "cta"} disabled={busy || (isLoggedIn && on == null)} onClick={click}>
+      {on ? <BellOff className="mr-1.5 h-4 w-4" /> : <Bell className="mr-1.5 h-4 w-4" />}
+      {on ? "알림 끄기" : "새 투어 알림 받기"}
+    </Button>
   );
 }
 

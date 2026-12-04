@@ -63,6 +63,7 @@ const EVENTS = {
   view_tour: ["view_item", "ViewContent"],
   waitlist_join: ["waitlist_join", "Lead"],
   push_enable: ["push_enable", null],
+  tour_alert_join: ["tour_alert_join", "Lead"],
 } as const;
 
 export function track(name: keyof typeof EVENTS, params: Record<string, unknown> = {}) {
