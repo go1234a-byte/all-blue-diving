@@ -60,3 +60,26 @@ test("약관 3종: 홈 canonical·제목을 물려받지 않고 자기 주소·�
     process.chdir(cwd);
   }
 });
+
+// @ts-expect-error — JS 모듈
+import { bestMonths, seasonDestHtml, seasonIndexable, seasonIndexHtml } from "../api/_lib/pageHtml.js";
+const srow = (month: number, q: number, over = {}) => ({ destination_id: "d1", month, dive_quality: q, water_temp_min: 27, water_temp_max: 29, visibility_min: 10, visibility_max: 30, headline: "좋은 달", caution: null, confidence: "OFFICIAL", data_source: "NOAA", ...over });
+const dest = { id: "d1", slug: "cebu", country_code: "PH", country_ko: "필리핀", name_ko: "세부" };
+
+test("시즌: 추천 달은 최고점 달(최대 3개), 전부 같으면 없음", () => {
+  assert.deepEqual(bestMonths([srow(3, 5), srow(1, 4), srow(5, 5)]), [3, 5]);
+  assert.deepEqual(bestMonths([srow(1, 4), srow(2, 4)]), []);
+});
+
+test("시즌: 전부 공식 관측일 때만 검색에 연다", () => {
+  assert.equal(seasonIndexable([srow(1, 4), srow(2, 5)]), true);
+  assert.equal(seasonIndexable([srow(1, 4), srow(2, 5, { confidence: "ROUGH" })]), false);
+  assert.equal(seasonIndexable([]), false);
+});
+
+test("시즌 본문: 목록 링크·목적지 표·출처", () => {
+  assert.ok(seasonIndexHtml([dest], [srow(1, 5), srow(2, 3)]).includes("https://allbluedive.com/when-to-dive/ph/cebu"));
+  const html = seasonDestHtml(dest, [srow(2, 3), srow(1, 5, { headline: "<b>x</b>" })]);
+  assert.ok(html.includes("<h1>세부 다이빙, 언제 갈까?</h1>") && html.includes("27~29°C") && html.includes("추천 달: 1월") && html.includes("NOAA"));
+  assert.ok(!html.includes("<b>x</b>"));
+});

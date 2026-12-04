@@ -65,7 +65,7 @@ function urlEntry(loc, { lastmod, priority } = {}) {
 export default async function handler(req, res) {
   // 취소되거나(cancelled_at) 관리자가 정지/보류(admin_status)한 투어는 검색 노출에서
   // 이미 제외되는 것과 동일한 기준으로 사이트맵에서도 뺀다.
-  const [tours, instructors] = await Promise.all([
+  const [tours, instructors, dests, season] = await Promise.all([
     fetchJson(
       `${SUPABASE_URL}/rest/v1/tours?cancelled_at=is.null&admin_status=is.null&title=not.ilike.*%28%EC%83%98%ED%94%8C*&select=id,created_at`,
     ),
@@ -73,7 +73,14 @@ export default async function handler(req, res) {
       // 이름에 "(샘플"이 든 시연용 강사는 투어와 같은 기준으로 뺀다.
       `${SUPABASE_URL}/rest/v1/instructors?verified_status=eq.true&name=not.ilike.*%28%EC%83%98%ED%94%8C*&select=id,created_at`,
     ),
+    fetchJson(`${SUPABASE_URL}/rest/v1/destinations?is_active=eq.true&select=id,slug,country_code&order=sort_order`),
+    fetchJson(`${SUPABASE_URL}/rest/v1/season_calendar?select=destination_id,confidence`),
   ]);
+  // 시즌 캘린더: 수온이 전부 공식 관측인 목적지만(api/_lib/pageHtml.js seasonIndexable 과 같은 기준)
+  const seasonDests = dests.filter((d) => {
+    const rows = season.filter((r) => r.destination_id === d.id);
+    return rows.length > 0 && rows.every((r) => r.confidence === "OFFICIAL");
+  });
 
   const entries = [
     ...STATIC_ROUTES.map((r) => urlEntry(`${BASE_URL}${r.path}`, { priority: r.priority })),
@@ -85,6 +92,8 @@ export default async function handler(req, res) {
     ...instructors.map((i) =>
       urlEntry(`${BASE_URL}/instructor/${i.id}/profile`, { priority: "0.6" }),
     ),
+    urlEntry(`${BASE_URL}/when-to-dive`, { priority: "0.8" }),
+    ...seasonDests.map((d) => urlEntry(`${BASE_URL}/when-to-dive/${String(d.country_code).toLowerCase()}/${d.slug}`, { priority: "0.7" })),
     ...divePaths().map((p) => urlEntry(`${BASE_URL}${p}`, { priority: p === "/dive" ? "0.8" : "0.7" })),
   ];
 

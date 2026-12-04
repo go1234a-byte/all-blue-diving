@@ -144,8 +144,7 @@ function MonthCard({ dest, row, month }: { dest: Destination; row: SeasonRow | u
 
 /** /when-to-dive — 목적지 × 12달 한눈에 */
 export const WhenToDive = () => {
-  // 자료가 아직 "대략" 수준이라 검토 전까지 검색 노출은 막는다(/dive 와 같은 기준).
-  usePageMeta({ title: "언제 갈까? 다이빙 시즌 캘린더", description: "세부·아닐라오·푸에르토갈레라 달마다 다이빙하기 좋은 시기와 그 달 출발 투어", path: "/when-to-dive", noindex: true });
+  usePageMeta({ title: "다이빙 시즌 캘린더 - 언제 갈까?", description: "세부·오키나와·몰디브 등 다이빙 여행지의 달마다 수온·시야·추천 시기와 그 달 출발 투어", path: "/when-to-dive" });
   const { data, error } = useSeason();
   const [zone, setZone] = useState<string>("all");
   const [liveaboard, setLiveaboard] = useState(false);
@@ -247,7 +246,14 @@ export const WhenToDiveDestination = () => {
   const { slug } = useParams();
   const { data, error } = useSeason();
   const dest = data?.dests.find((d) => d.slug === slug) ?? null;
-  usePageMeta({ title: `${dest?.name_ko ?? "목적지"} 다이빙 언제 갈까`, description: `${dest?.name_ko ?? ""} 달마다 수온·시야·추천 시기와 출발 투어`, noindex: true });
+  const destRows = dest ? (data?.rows ?? []).filter((r) => r.destination_id === dest.id) : [];
+  // 수온이 전부 위성 공식 관측인 곳만 검색에 연다("대략" 자료는 숨김) — api/_lib/pageHtml.js seasonIndexable 과 같은 기준
+  usePageMeta({
+    title: `${dest?.name_ko ?? "목적지"} 다이빙 시기·수온 - 언제 갈까?`,
+    description: `${dest?.name_ko ?? ""} 달마다 수온·시야·추천 시기와 출발 투어`,
+    path: dest ? `/when-to-dive/${dest.country_code.toLowerCase()}/${dest.slug}` : undefined,
+    noindex: !destRows.length || destRows.some((r) => r.confidence !== "OFFICIAL"),
+  });
   if (error) return <Shell><p className="py-16 text-center text-sm text-muted-foreground">시즌 정보를 불러오지 못했어요.</p></Shell>;
   if (!data) return <Shell><p className="py-16 text-center text-sm text-muted-foreground">불러오는 중…</p></Shell>;
   if (!dest) return <Shell><p className="py-16 text-center text-sm text-muted-foreground">이 목적지를 찾을 수 없어요. <Link to="/when-to-dive" className="underline">전체 보기</Link></p></Shell>;

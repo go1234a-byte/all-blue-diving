@@ -59,3 +59,46 @@ export function tourBodyHtml(tour, description) {
 ${description ? `<p>${escapeHtml(description)}</p>` : ""}
 <p><a href="${SITE_URL}/search">다른 다이빙 투어 보기</a></p>`;
 }
+
+// ── 시즌 캘린더(/when-to-dive) ─────────────────────────────
+const QUALITY = ["", "비추천", "아쉬움", "괜찮음", "좋음", "최고"]; // src/lib/featureApi.ts QUALITY_LABEL 과 같다
+const span = (a, b, u) => (a == null && b == null ? "-" : a === b || b == null ? `${a}${u}` : a == null ? `${b}${u}` : `${a}~${b}${u}`);
+export const seasonPath = (d) => `/when-to-dive/${String(d.country_code).toLowerCase()}/${d.slug}`;
+/** 수온이 전부 위성 공식 관측인 목적지만 검색에 연다("대략" 자료는 숨김). */
+export const seasonIndexable = (rows) => rows.length > 0 && rows.every((r) => r.confidence === "OFFICIAL");
+
+/** 가장 좋은 달(최대 3개). 모든 달 점수가 같으면 의미가 없어 빈 목록 — 화면(WhenToDiveDestination)과 같은 규칙. */
+export function bestMonths(rows) {
+  const rated = rows.filter((r) => r.dive_quality).sort((a, b) => a.month - b.month);
+  const top = Math.max(0, ...rated.map((r) => r.dive_quality));
+  return rated.some((r) => r.dive_quality < top) ? rated.filter((r) => r.dive_quality === top).slice(0, 3).map((r) => r.month) : [];
+}
+
+export function seasonIndexHtml(dests, rows) {
+  const byCountry = new Map();
+  for (const d of dests) byCountry.set(d.country_ko, [...(byCountry.get(d.country_ko) ?? []), d]);
+  const items = [...byCountry]
+    .map(([country, list]) => `<h2>${escapeHtml(country)}</h2><ul>${list
+      .map((d) => {
+        const best = bestMonths(rows.filter((r) => r.destination_id === d.id));
+        return `<li><a href="${SITE_URL}${seasonPath(d)}">${escapeHtml(d.name_ko)}</a>${best.length ? ` · 추천 ${best.map((m) => `${m}월`).join(", ")}` : ""}</li>`;
+      })
+      .join("")}</ul>`)
+    .join("");
+  return `<h1>언제 갈까? 다이빙 시즌 캘린더</h1>
+<p>다이빙 여행지 ${dests.length}곳의 달마다 수온·시야·추천 시기를 모았어요. 수온은 NOAA 위성 관측 10년 평균이에요.</p>${items}`;
+}
+
+export function seasonDestHtml(d, rows) {
+  const sorted = [...rows].sort((a, b) => a.month - b.month);
+  const best = bestMonths(sorted);
+  const tr = sorted
+    .map((r) => `<tr><td>${r.month}월</td><td>${QUALITY[r.dive_quality ?? 0] || "-"}</td><td>${span(r.water_temp_min, r.water_temp_max, "°C")}</td><td>${span(r.visibility_min, r.visibility_max, "m")}</td><td>${escapeHtml(r.headline ?? "")}${r.caution ? ` · 주의: ${escapeHtml(r.caution)}` : ""}</td></tr>`)
+    .join("");
+  const source = sorted.find((r) => r.data_source)?.data_source;
+  return `<h1>${escapeHtml(d.name_ko)} 다이빙, 언제 갈까?</h1>
+<p>${escapeHtml(d.country_ko)}${best.length ? ` · 추천 달: ${best.map((m) => `${m}월`).join(", ")}` : ""}</p>
+<table><thead><tr><th>달</th><th>평가</th><th>수온</th><th>시야</th><th>한 줄</th></tr></thead><tbody>${tr}</tbody></table>
+${source ? `<p>자료: ${escapeHtml(source)}. 위성 수온은 수면 기준이라 물속은 1~3°C 낮을 수 있어요.</p>` : ""}
+<p><a href="${SITE_URL}/when-to-dive">다른 여행지 시즌 보기</a> · <a href="${SITE_URL}/search">다이빙 투어 찾기</a></p>`;
+}
