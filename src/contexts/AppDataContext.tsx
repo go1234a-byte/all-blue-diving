@@ -46,6 +46,7 @@ import { sendEmailToProfile } from "@/lib/email";
 import { maskName } from "@/lib/masking";
 import { supabase } from "@/integrations/supabase/client";
 import { useRole } from "@/contexts/RoleContext";
+import { APP_REVIEW_EMAIL } from "@/hooks/useSampleLock";
 
 const BOOKMARK_STORAGE_KEY = "allblue-bookmarked-tours";
 const INSTRUCTOR_BOOKMARK_STORAGE_KEY = "allblue-bookmarked-instructors";
@@ -983,7 +984,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   // SELECT 권한이 있다(비로그인 anon은 401). 아래 부트스트랩 조회들이 로그인 여부와
   // 무관하게 즉시 실행되고 있어서, 비회원이 홈 화면만 열어도 매번 이 3개 뷰에 대해
   // 실패하는 요청이 나갔다(Supabase 로그에서 확인). 로그인 이후에 실행되도록 게이팅한다.
-  const { isLoggedIn, authLoading, profile } = useRole();
+  const { isLoggedIn, authLoading, profile, user } = useRole();
   const [tours, setTours] = useState<Tour[]>([]);
   const [toursLoading, setToursLoading] = useState(true);
   const [instructors, setInstructors] = useState<InstructorProfile[]>([]);
@@ -4296,11 +4297,27 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setNotices((prev) => prev.filter((n) => n.id !== noticeId));
   };
 
+  // 예시(샘플) 투어·강사는 손님 화면·목록에서 뺀다. 관리자·앱 심사 계정·그 샘플 강사 본인에게만 보인다.
+  // DB 원본과 상세 주소(getTourById)는 그대로 둔다 — 상세에 들어오면 "예시 투어" 안내가 뜬다.
+  const showAllSamples = profile?.role === "admin" || user?.email?.toLowerCase() === APP_REVIEW_EMAIL;
+  const myInstructorIds = useMemo(
+    () => new Set(profile ? instructors.filter((i) => i.profileId === profile.id).map((i) => i.id) : []),
+    [instructors, profile],
+  );
+  const visibleTours = useMemo(
+    () => (showAllSamples ? tours : tours.filter((t) => !isSampleContent(t.title) || myInstructorIds.has(t.instructorId))),
+    [tours, showAllSamples, myInstructorIds],
+  );
+  const visibleInstructors = useMemo(
+    () => (showAllSamples ? instructors : instructors.filter((i) => !isSampleContent(i.name) || myInstructorIds.has(i.id))),
+    [instructors, showAllSamples, myInstructorIds],
+  );
+
   const value = useMemo<AppDataContextValue>(
     () => ({
-      tours,
+      tours: visibleTours,
       toursLoading,
-      instructors,
+      instructors: visibleInstructors,
       instructorsLoading,
       instructorProfiles,
       diverProfiles,
@@ -4413,9 +4430,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       getCenterById,
     }),
     [
-      tours,
+      visibleTours,
       toursLoading,
-      instructors,
+      visibleInstructors,
       instructorsLoading,
       instructorProfiles,
       diverProfiles,
