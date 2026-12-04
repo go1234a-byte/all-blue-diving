@@ -392,6 +392,18 @@ export type Database = {
           },
         ]
       }
+      instructor_signatures: {
+        Row: { instructor_id: string; signature_data_url: string; updated_at: string }
+        Insert: { instructor_id: string; signature_data_url: string; updated_at?: string }
+        Update: { instructor_id?: string; signature_data_url?: string; updated_at?: string }
+        Relationships: []
+      }
+      tour_pledge_signatures: {
+        Row: { tour_id: string; signature_data_url: string; updated_at: string }
+        Insert: { tour_id: string; signature_data_url: string; updated_at?: string }
+        Update: { tour_id?: string; signature_data_url?: string; updated_at?: string }
+        Relationships: []
+      }
       inquiries: {
         Row: {
           booking_id: string | null
@@ -1867,6 +1879,10 @@ export type Database = {
           platform_fee_amount: number
           refund_amount: number
         }[]
+      }
+      lookup_coupon: {
+        Args: { p_code: string }
+        Returns: Database["public"]["Tables"]["coupons"]["Row"][]
       }
       get_tour_participants_masked: {
         Args: { p_tour_id: string }

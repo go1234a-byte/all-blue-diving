@@ -143,9 +143,9 @@ const Checkout = () => {
     couponResult?.valid ? { code: appliedCoupon!.code, amount: couponResult.discountAmount } : undefined,
   );
 
-  const handleApplyCoupon = () => {
+  const handleApplyCoupon = async () => {
     if (!couponInput.trim()) return;
-    const coupon = getCouponByCode(couponInput);
+    const coupon = await getCouponByCode(couponInput);
     const result = validateAndComputeCouponDiscount(coupon, subtotal);
     if (!result.valid || !coupon) {
       setAppliedCoupon(null);

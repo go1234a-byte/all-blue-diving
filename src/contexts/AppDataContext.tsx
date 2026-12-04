@@ -926,7 +926,7 @@ interface AppDataContextValue {
   reportReview: (reviewId: string) => Promise<void>;
   replyToReview: (reviewId: string, reply: string) => Promise<void>;
   deleteReview: (reviewId: string) => Promise<void>;
-  getCouponByCode: (code: string) => Coupon | undefined;
+  getCouponByCode: (code: string) => Promise<Coupon | undefined>;
   addCoupon: (input: Omit<Coupon, "id" | "createdAt" | "usedCount">) => Promise<Coupon>;
   toggleCouponActive: (couponId: string) => Promise<void>;
   deleteCoupon: (couponId: string) => Promise<void>;
@@ -1134,7 +1134,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         { event: "UPDATE", schema: "public", table: "instructors" },
         (payload) => {
           const updated = mapInstructorRow(payload.new as Parameters<typeof mapInstructorRow>[0]);
-          setInstructors((prev) => prev.map((i) => (i.id === updated.id ? updated : i)));
+          // 서명은 instructor_signatures 로 옮겨져 실시간 내용엔 안 들어온다 — 이미 받아 둔 값을 유지.
+          setInstructors((prev) =>
+            prev.map((i) =>
+              i.id === updated.id ? { ...updated, signatureDataUrl: updated.signatureDataUrl ?? i.signatureDataUrl } : i,
+            ),
+          );
         },
       )
       .subscribe();
@@ -1144,6 +1149,24 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       supabase.removeChannel(channel);
     };
   }, []);
+
+  // 강사 서명은 본인·관리자만 읽을 수 있는 instructor_signatures 에 있다(보안 점검 2026-12-04).
+  // 로그인한 뒤 강사 목록이 준비되면 읽을 수 있는 것만 받아서 합친다.
+  useEffect(() => {
+    if (!isLoggedIn || instructorsLoading) return;
+    let active = true;
+    (async () => {
+      const { data, error } = await supabase.from("instructor_signatures").select("instructor_id, signature_data_url");
+      if (!active || error || !data?.length) return;
+      const byId = new Map(data.map((r) => [r.instructor_id, r.signature_data_url]));
+      setInstructors((prev) =>
+        prev.map((i) => (byId.has(i.id) ? { ...i, signatureDataUrl: byId.get(i.id) ?? undefined } : i)),
+      );
+    })();
+    return () => {
+      active = false;
+    };
+  }, [isLoggedIn, instructorsLoading]);
 
   // Enter Cloud(Supabase) `penalties_log` 테이블에서 강사 패널티 이력을 가져온다.
   useEffect(() => {
@@ -3546,7 +3569,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const getCouponByCode = (code: string) => coupons.find((c) => c.code === code.trim().toUpperCase());
+  // 쿠폰 목록은 관리자만 읽을 수 있다(보안 점검 2026-12-04). 손님은 입력한 코드 하나만 서버에 물어본다.
+  const getCouponByCode = async (code: string) => {
+    const { data, error } = await supabase.rpc("lookup_coupon", { p_code: code });
+    if (error || !data?.[0]) return undefined;
+    return mapCouponRow(data[0]);
+  };
 
   /** 관리자 — 신규 쿠폰 발급. */
   const addCoupon = async (
