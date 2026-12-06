@@ -9,6 +9,7 @@ import {
   isDivePointIndexable,
   allDivePoints,
   divePointMeta,
+  divePointHeading,
   divePointPath,
   formatMonthRanges,
   getDivePoint,
@@ -73,7 +74,7 @@ export default function DivePointPage() {
       <section className="dv-hero">
         <img src={point.image} alt={`${point.region} 다이빙`} fetchPriority="high" onError={handleImageFallback} />
         <div className="dv-wrap">
-          <h1>{point.region} 다이빙</h1>
+          <h1>{divePointHeading(point)}</h1>
           <p className="dv-hook">{point.hook}</p>
           {season && <span className="dv-season">추천 시기 · {season}</span>}
         </div>

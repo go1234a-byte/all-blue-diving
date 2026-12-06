@@ -131,15 +131,36 @@ export function divePointPath(id: string): string {
   return `/dive/${id}`;
 }
 
+// 네이버 검색광고 키워드 도구 월 검색량(2026-12-06, .planning/seo/2026-12-06_검색량.md):
+// "보홀 다이빙"(380)보다 "보홀 스쿠버다이빙"(650)·"보홀 프리다이빙"(680)이 많고, 스킨스쿠버·체험다이빙도
+// 지역명과 붙어 검색된다. "포인트·시즌·수온"은 검색량이 거의 없다. 리브어보드로 가는 곳은
+// "시밀란 리브어보드"(500)처럼 리브어보드가 앞선다.
+/** 본문엔 리브어보드 말이 없지만 검색은 리브어보드로 많이 하는 곳. */
+const LIVEABOARD_EXTRA = new Set(["similan", "maldives", "komodo"]);
+
+export function isLiveaboardPoint(point: DivePoint): boolean {
+  if (LIVEABOARD_EXTRA.has(point.id)) return true;
+  const text = [point.level, point.oneLiner, point.detail, point.access ?? ""].join(" ");
+  return /리브어보드(?!가 아니)/.test(text);
+}
+
+/** 지역명 뒤에 붙일 검색어 — 특수 다이빙(동굴·아이스 등)은 "다이빙"만, 리브어보드 지역은 리브어보드 먼저. */
+export function diverTerms(point: DivePoint): string[] {
+  if (point.special) return ["다이빙"];
+  if (isLiveaboardPoint(point)) return ["리브어보드", "스쿠버다이빙"];
+  return ["스쿠버다이빙", "프리다이빙"];
+}
+
 export function divePointMeta(point: DivePoint) {
   const months = formatMonthRanges(recommendedMonths(point.id));
-  // 사람들이 실제로 치는 검색어("모알보알 다이빙 포인트", "팔라우 다이빙 시즌", "… 수온")에 맞춰
-  // 짧은 지역명 + 포인트·시즌·수온을 제목 앞에 둔다(자동완성 조사 2026-12-06).
-  const short = divePointShortName(point);
+  // "시밀란 제도" → "시밀란": 실제 검색어("시밀란 리브어보드")에 붙여 쓴다.
+  const short = divePointShortName(point).replace(/\s+제도$/, "");
   const place = point.region.replace(/\s*·\s*/g, " ");
-  const title = `${short} 다이빙 포인트·시즌${point.verified ? "·수온" : ""} — ${place} 다이빙 가이드${months ? ` (추천 ${months})` : ""}`;
+  const terms = diverTerms(point);
+  const title = `${short} ${terms.join("·")} — 포인트·시즌${point.verified ? "·수온" : ""}, ${place}${months ? ` (추천 ${months})` : ""}`;
   const life = point.life.slice(0, 3).join("·");
-  const description = `${short} 다이빙 시즌·포인트 정리. ${point.oneLiner} ${life ? `${life} 등을 만날 수 있는 ` : ""}${point.region}의 시즌·${point.verified ? "수온·" : ""}대표 포인트·추천 레벨을 정리했습니다.`
+  const extra = point.special ? "" : isLiveaboardPoint(point) ? " 리브어보드·데이트립 정보" : "·스킨스쿠버·체험다이빙";
+  const description = `${short} ${terms.join("·")}${extra} 정리. ${point.oneLiner} ${life ? `${life} 등을 만날 수 있는 ` : ""}${point.region}의 시즌·${point.verified ? "수온·" : ""}대표 포인트·추천 레벨을 정리했습니다.`
     .replace(/\s+/g, " ")
     .trim();
   return {
@@ -150,6 +171,11 @@ export function divePointMeta(point: DivePoint) {
   };
 }
 
+/** 페이지 큰 제목 — "필리핀 · 보홀 (팡라오) 스쿠버다이빙·프리다이빙". */
+export function divePointHeading(point: DivePoint): string {
+  return `${point.region} ${diverTerms(point).join("·")}`;
+}
+
 /** "필리핀 · 모알보알 (세부)" → "모알보알", "몰디브 (센트럴 아톨)" → "몰디브", "갈라파고스, 에콰도르" → "갈라파고스". */
 export function divePointShortName(point: DivePoint): string {
   const parts = point.region.split(/\s*·\s*/);
@@ -158,9 +184,9 @@ export function divePointShortName(point: DivePoint): string {
 }
 
 export const DIVE_INDEX_META = {
-  title: "해외·국내 다이빙 명소·포인트 가이드 — 월별 추천 다이빙 여행지·시즌",
+  title: "해외·국내 스쿠버다이빙·프리다이빙 여행지 — 월별 추천 다이빙 포인트·리브어보드",
   description:
-    "몰디브·팔라우·필리핀·제주까지, 월별로 다이빙하기 좋은 국내외 다이빙 포인트의 시즌·해양생물·추천 레벨을 한눈에 비교하세요.",
+    "보홀·세부·오키나와·몰디브·팔라우·제주까지, 스쿠버다이빙·프리다이빙·스킨스쿠버·체험다이빙하기 좋은 국내외 바다의 시즌·해양생물·추천 레벨을 월별로 비교하세요.",
   path: "/dive",
 };
 

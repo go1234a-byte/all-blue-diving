@@ -9,6 +9,7 @@
 import type { DivePoint } from "../content/divePointGuide";
 import {
   DIVE_INDEX_META,
+  divePointHeading,
   MONTH_LABELS,
   allDivePoints,
   divePointPath,
@@ -61,7 +62,7 @@ export function divePointStaticHtml(point: DivePoint): string {
     .join("");
 
   return `<div class="dv">${bar("/dive", "← 다이빙 포인트 가이드")}
-<section class="dv-hero"><img src="${esc(point.image)}" alt="${esc(point.region)} 다이빙" fetchpriority="high" /><div class="dv-wrap"><h1>${esc(point.region)} 다이빙</h1><p class="dv-hook">${esc(point.hook)}</p>${season ? `<span class="dv-season">추천 시기 · ${esc(season)}</span>` : ""}</div></section>
+<section class="dv-hero"><img src="${esc(point.image)}" alt="${esc(point.region)} 다이빙" fetchpriority="high" /><div class="dv-wrap"><h1>${esc(divePointHeading(point))}</h1><p class="dv-hook">${esc(point.hook)}</p>${season ? `<span class="dv-season">추천 시기 · ${esc(season)}</span>` : ""}</div></section>
 <main class="dv-wrap"><dl class="dv-facts">${facts}</dl>
 <section class="dv-sec"><h2>${esc(point.region)}, 이런 바다입니다</h2><p class="dv-lead">${esc(point.oneLiner)}</p><p class="dv-p">${esc(point.detail)}</p>${point.special ? '<p class="dv-note">⚠️ 민물·동굴·화산호수·아이스 등 특수 다이빙입니다. 일반 오픈워터 자격만으로는 참여가 제한될 수 있고, 케이브·드라이슈트·아이스 다이빙 등 별도 교육과 장비가 필요할 수 있습니다.</p>' : ""}</section>
 <section class="dv-sec"><h2>대표 다이빙 포인트</h2><ol class="dv-points">${points}</ol></section>
