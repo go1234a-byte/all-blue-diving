@@ -40,14 +40,14 @@ if (!template.includes('<div id="root"></div>')) {
   throw new Error('[prerender-dive] dist/index.html에서 <div id="root"></div>를 찾지 못했습니다.');
 }
 
-function render({ meta, jsonLd, body }) {
+function render({ meta, jsonLd, body, indexable = m.DIVE_GUIDE_INDEXABLE }) {
   let html = injectHead(template, {
     title: `${meta.title} | 올블루 ALL BLUE`,
     description: meta.description,
     url: `${SITE_URL}${meta.path}`,
     image: meta.image,
     jsonLd,
-    noindex: !m.DIVE_GUIDE_INDEXABLE,
+    noindex: !indexable,
   });
   html = html.replace("</head>", `  <style>${m.DIVE_CSS}</style>\n</head>`);
   return html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
@@ -65,7 +65,7 @@ const points = m.allDivePoints();
 for (const p of points) {
   write(
     path.join("dive", p.id),
-    render({ meta: m.divePointMeta(p), jsonLd: m.divePointJsonLd(p), body: m.divePointStaticHtml(p) }),
+    render({ meta: m.divePointMeta(p), jsonLd: m.divePointJsonLd(p), body: m.divePointStaticHtml(p), indexable: m.isDivePointIndexable(p) }),
   );
 }
 
@@ -75,7 +75,7 @@ fs.writeFileSync(path.join(dist, "404.html"), template);
 
 fs.writeFileSync(
   path.join(dist, "dive", "manifest.json"),
-  JSON.stringify({ indexable: m.DIVE_GUIDE_INDEXABLE, paths: ["/dive", ...points.map((p) => m.divePointPath(p.id))] }),
+  JSON.stringify({ indexable: m.DIVE_GUIDE_INDEXABLE, paths: ["/dive", ...points.filter((p) => m.isDivePointIndexable(p)).map((p) => m.divePointPath(p.id))] }),
 );
 
 console.log(

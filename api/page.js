@@ -5,7 +5,7 @@ import { DIVE_BASICS, DIVE_BASICS_NOTICE } from "./_lib/crawlData.js";
 import { bestMonths, guideHtml, homeHtml, injectBody, searchHtml, seasonDestHtml, seasonIndexable, seasonIndexHtml, seasonPath } from "./_lib/pageHtml.js";
 
 const META = {
-  home: { path: "/", title: "올블루 ALL BLUE - 스쿠버·프리다이빙 투어 예약", description: "올블루(ALL BLUE)에서 전 세계 스쿠버다이빙·프리다이빙 투어를 한 곳에서 비교하고 예약하세요." },
+  home: { path: "/", title: "올블루 다이빙 투어 ALL BLUE - 국내·해외 스쿠버·프리다이빙 투어 비교·예약", description: "올블루(ALL BLUE) 다이빙 투어 — 제주·필리핀·인도네시아·일본·몰디브 등 국내·해외 스쿠버다이빙·프리다이빙 투어를 강사별로 한 곳에서 비교하고 예약하세요." },
   search: { path: "/search", title: "다이빙 투어 검색 | 올블루 ALL BLUE", description: "나라·월·활동(스쿠버/프리다이빙)별로 전 세계 다이빙 투어를 비교하고 바로 예약하세요." },
   guide: { path: "/guide", title: "다이빙 기초·안전 가이드 | 올블루 ALL BLUE", description: "오픈워터와 어드밴스드의 차이, 준비물, 비행 전 휴식까지 처음 다이빙하는 분을 위한 기초·안전 가이드." },
   // 약관 3종: 본문은 앱이 그린다. head만 바꿔서 홈의 canonical·제목을 물려받지 않게 한다

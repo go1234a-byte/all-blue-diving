@@ -18,8 +18,10 @@ test("투어 목록: 샘플은 빼고, 표시 가격은 수수료 10% 포함, �
   assert.ok(html.includes("&lt;script&gt;"));
 });
 
-test("투어가 없으면 준비 중 문구", () => {
-  assert.match(homeHtml([]), /준비하고 있습니다/);
+test("투어가 없으면 지역 안내·시즌 캘린더로 안내", () => {
+  assert.match(homeHtml([]), /곧 올라옵니다/);
+  assert.ok(homeHtml([]).includes("/dive"));
+  assert.ok(homeHtml([]).includes("/when-to-dive"));
 });
 
 test("가이드: 제목·출처 링크·확인일이 들어간다", () => {

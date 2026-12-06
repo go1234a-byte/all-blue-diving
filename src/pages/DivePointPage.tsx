@@ -6,7 +6,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { DIVE_CSS } from "@/content/divePageStyles";
 import { handleImageFallback } from "@/lib/image";
 import {
-  DIVE_GUIDE_INDEXABLE,
+  isDivePointIndexable,
   allDivePoints,
   divePointMeta,
   divePointPath,
@@ -36,7 +36,7 @@ export default function DivePointPage() {
   const point = getDivePoint(id);
   const { tours } = useAppData();
 
-  usePageMeta(point ? { ...divePointMeta(point), noindex: !DIVE_GUIDE_INDEXABLE } : null);
+  usePageMeta(point ? { ...divePointMeta(point), noindex: !isDivePointIndexable(point) } : null);
 
   const { related, sameCountry } = useMemo(() => {
     if (!point) return { related: [], sameCountry: [] };

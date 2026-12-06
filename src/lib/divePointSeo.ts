@@ -16,7 +16,12 @@ import { DIVE_POINTS, GUIDE_BY_MONTH, type DivePoint } from "../content/divePoin
  *   - true : 색인 허용 + sitemap.xml에 /dive, /dive/:id 전부 포함
  * 콘텐츠 검수가 끝나면 이 한 줄만 true로 바꿔 배포하면 된다.
  */
-export const DIVE_GUIDE_INDEXABLE = false;
+export const DIVE_GUIDE_INDEXABLE = true;
+
+/** 수온 출처를 확인한 지역(verifiedWater.ts)만 색인한다 — 나머지는 페이지는 열리지만 noindex. */
+export function isDivePointIndexable(p: DivePoint): boolean {
+  return DIVE_GUIDE_INDEXABLE && !!p.verified;
+}
 
 export const SITE_URL = "https://allbluedive.com";
 export const MONTH_LABELS = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"];

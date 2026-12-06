@@ -9,8 +9,8 @@ import { useEffect } from "react";
 // 이전 페이지의 제목이 남지 않게 한다.
 
 export const SITE_URL = "https://allbluedive.com";
-const DEFAULT_TITLE = "올블루 ALL BLUE - 스쿠버·프리다이빙 투어 예약";
-const DEFAULT_DESCRIPTION = "올블루(ALL BLUE)에서 전 세계 스쿠버다이빙·프리다이빙 투어를 한 곳에서 비교하고 예약하세요.";
+const DEFAULT_TITLE = "올블루 다이빙 투어 ALL BLUE - 국내·해외 스쿠버·프리다이빙 투어 비교·예약";
+const DEFAULT_DESCRIPTION = "올블루(ALL BLUE) 다이빙 투어 — 제주·필리핀·인도네시아·일본·몰디브 등 국내·해외 스쿠버다이빙·프리다이빙 투어를 강사별로 한 곳에서 비교하고 예약하세요.";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 export interface PageMeta {
