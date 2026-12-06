@@ -85,3 +85,21 @@ test("시즌 본문: 목록 링크·목적지 표·출처", () => {
   assert.ok(html.includes("<h1>세부 다이빙, 언제 갈까?</h1>") && html.includes("27~29°C") && html.includes("추천 달: 1월") && html.includes("NOAA"));
   assert.ok(!html.includes("<b>x</b>"));
 });
+
+test("월별: 공식 수온·'좋음' 이상만, 평가 순", async () => {
+  const { seasonMonthHtml } = await import("../api/_lib/pageHtml.js");
+  const dests = [
+    { id: "a", slug: "a", country_code: "PH", country_ko: "필리핀", name_ko: "에이" },
+    { id: "b", slug: "b", country_code: "JP", country_ko: "일본", name_ko: "비이" },
+    { id: "c", slug: "c", country_code: "JP", country_ko: "일본", name_ko: "씨이" },
+  ];
+  const rows = [
+    { destination_id: "a", month: 12, dive_quality: 4, confidence: "OFFICIAL", water_temp_min: 27, water_temp_max: 28 },
+    { destination_id: "b", month: 12, dive_quality: 5, confidence: "OFFICIAL", water_temp_min: 22, water_temp_max: 23 },
+    { destination_id: "c", month: 12, dive_quality: 5, confidence: "ROUGH" },
+  ];
+  const html = seasonMonthHtml(dests, rows, 12);
+  assert.ok(html.includes("12월 다이빙하기 좋은 곳"));
+  assert.ok(html.indexOf("비이") < html.indexOf("에이"));
+  assert.ok(!html.includes("씨이"));
+});

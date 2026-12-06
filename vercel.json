@@ -14,6 +14,10 @@
       "destination": "/api/page?p=season"
     },
     {
+      "source": "/when-to-dive/month/:m",
+      "destination": "/api/page?p=season&month=:m"
+    },
+    {
       "source": "/when-to-dive/:cc/:slug",
       "destination": "/api/page?p=season&slug=:slug"
     },

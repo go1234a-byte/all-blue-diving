@@ -2,7 +2,7 @@
 // 화면 동작은 그대로다(빌드된 index.html + 본문만 추가, React가 켜지면 본문이 교체된다).
 import { notFoundHtml, readIndexHtml, sendHtml, supabaseRows, SITE_URL, injectHead } from "./_lib/seo.js";
 import { DIVE_BASICS, DIVE_BASICS_NOTICE } from "./_lib/crawlData.js";
-import { bestMonths, guideHtml, homeHtml, injectBody, searchHtml, seasonDestHtml, seasonIndexable, seasonIndexHtml, seasonPath } from "./_lib/pageHtml.js";
+import { bestMonths, guideHtml, homeHtml, injectBody, searchHtml, seasonDestHtml, seasonIndexable, seasonIndexHtml, seasonMonthHtml, seasonPath } from "./_lib/pageHtml.js";
 
 const META = {
   home: { path: "/", title: "올블루 다이빙 투어 ALL BLUE - 국내·해외 스쿠버·프리다이빙 투어 비교·예약", description: "올블루(ALL BLUE) 다이빙 투어 — 제주·필리핀·인도네시아·일본·몰디브 등 국내·해외 스쿠버다이빙·프리다이빙 투어를 강사별로 한 곳에서 비교하고 예약하세요." },
@@ -17,8 +17,17 @@ const META = {
 const SEASON_COLS = "destination_id,month,dive_quality,water_temp_min,water_temp_max,visibility_min,visibility_max,headline,caution,confidence,data_source";
 
 /** /when-to-dive 와 /when-to-dive/:cc/:slug — 크롤러용 head·본문. 목적지를 못 찾으면 null(404). */
-async function seasonPage(slug) {
+async function seasonPage(slug, monthParam) {
   const dests = await supabaseRows("destinations?is_active=eq.true&select=id,slug,country_code,country_ko,name_ko&order=sort_order");
+  if (monthParam) {
+    const month = Number(monthParam);
+    if (!Number.isInteger(month) || month < 1 || month > 12) return null;
+    const rows = await supabaseRows(`season_calendar?select=${SEASON_COLS}`);
+    return {
+      meta: { path: `/when-to-dive/month/${month}`, title: `${month}월 다이빙하기 좋은 곳 - 수온·시야로 고른 추천 여행지 | 올블루 ALL BLUE`, description: `${month}월에 다이빙하기 좋은 국내·해외 여행지를 수온·시야·시즌 평가 순으로 모았어요. 세부·오키나와·몰디브 등 달마다 추천 바다를 확인하세요.` },
+      body: seasonMonthHtml(dests, rows, month),
+    };
+  }
   if (!slug) {
     // ponytail: 시즌 표 전체(지금 852줄)를 한 번에 받는다. 1,000줄(서버 한도)을 넘으면 나눠 받기.
     const rows = await supabaseRows(`season_calendar?select=${SEASON_COLS}`);
@@ -61,7 +70,7 @@ export default async function handler(req, res) {
       return;
     }
     try {
-      const page = await seasonPage(String(req.query.slug ?? ""));
+      const page = await seasonPage(String(req.query.slug ?? ""), String(req.query.month ?? ""));
       if (!page) return sendHtml(res, notFoundHtml(html), 404);
       const { meta } = page;
       html = injectBody(injectHead(html, { title: meta.title, description: meta.description, url: `${SITE_URL}${meta.path}`, noindex: meta.noindex }), page.body);

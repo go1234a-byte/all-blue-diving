@@ -308,3 +308,44 @@ function Shell({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+
+/** /when-to-dive/month/:month — "12월 다이빙하기 좋은 곳" 검색어용. 수온이 공식 관측인 곳만 그 달 평가 순으로. */
+export const WhenToDiveMonth = () => {
+  const month = Number(useParams().month);
+  const valid = Number.isInteger(month) && month >= 1 && month <= 12;
+  const { data, error } = useSeason();
+  usePageMeta({
+    title: `${month}월 다이빙하기 좋은 곳 - 수온·시야로 고른 추천 여행지`,
+    description: `${month}월에 다이빙하기 좋은 국내·해외 여행지를 수온·시야·시즌 평가 순으로 모았어요.`,
+    path: valid ? `/when-to-dive/month/${month}` : undefined,
+    noindex: !valid,
+  });
+  if (!valid) return <Shell><p className="py-16 text-center text-sm text-muted-foreground">달을 찾을 수 없어요. <Link to="/when-to-dive" className="underline">전체 보기</Link></p></Shell>;
+  if (error) return <Shell><p className="py-16 text-center text-sm text-muted-foreground">시즌 정보를 불러오지 못했어요.</p></Shell>;
+  if (!data) return <Shell><p className="py-16 text-center text-sm text-muted-foreground">불러오는 중…</p></Shell>;
+  const list = data.dests
+    .filter((d) => {
+      const rows = data.rows.filter((r) => r.destination_id === d.id);
+      return rows.length > 0 && rows.every((r) => r.confidence === "OFFICIAL");
+    })
+    .map((d) => ({ d, row: data.rows.find((r) => r.destination_id === d.id && r.month === month) }))
+    .filter((x) => (x.row?.dive_quality ?? 0) >= 4)
+    .sort((a, b) => (b.row?.dive_quality ?? 0) - (a.row?.dive_quality ?? 0));
+  return (
+    <Shell>
+      <Link to="/when-to-dive" className="text-xs text-muted-foreground underline">← 시즌 캘린더</Link>
+      <h1 className="text-xl font-bold">{month}월 다이빙하기 좋은 곳</h1>
+      <p className="text-sm text-muted-foreground">수온·시야 기준으로 {month}월 평가가 '좋음' 이상인 여행지 {list.length}곳이에요.</p>
+      <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+        {list.map(({ d, row }) => (
+          <li key={d.id} className="p-3 text-sm">
+            <Link to={`/when-to-dive/${d.country_code.toLowerCase()}/${d.slug}`} className="font-semibold underline">{d.name_ko}</Link>
+            <span className="text-muted-foreground"> · {d.country_ko} · {QUALITY_LABEL[row?.dive_quality ?? 0]}{row?.water_temp_min != null ? ` · 수온 ${row.water_temp_min}~${row.water_temp_max}°C` : ""}</span>
+            {row?.headline && <p className="text-xs text-muted-foreground">{row.headline}</p>}
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm">{MONTHS.map((m) => <Link key={m} to={`/when-to-dive/month/${m}`} className={cn("mr-2 underline", m === month && "font-bold")}>{m}월</Link>)}</p>
+    </Shell>
+  );
+};

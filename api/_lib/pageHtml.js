@@ -86,7 +86,8 @@ export function seasonIndexHtml(dests, rows) {
       .join("")}</ul>`)
     .join("");
   return `<h1>언제 갈까? 다이빙 시즌 캘린더</h1>
-<p>다이빙 여행지 ${dests.length}곳의 달마다 수온·시야·추천 시기를 모았어요. 수온은 NOAA 위성 관측 10년 평균이에요.</p>${items}`;
+<p>다이빙 여행지 ${dests.length}곳의 달마다 수온·시야·추천 시기를 모았어요. 수온은 NOAA 위성 관측 10년 평균이에요.</p>
+<p>달별 추천: ${Array.from({ length: 12 }, (_, i) => `<a href="${SITE_URL}/when-to-dive/month/${i + 1}">${i + 1}월 다이빙하기 좋은 곳</a>`).join(" · ")}</p>${items}`;
 }
 
 export function seasonDestHtml(d, rows) {
@@ -101,4 +102,20 @@ export function seasonDestHtml(d, rows) {
 <table><thead><tr><th>달</th><th>평가</th><th>수온</th><th>시야</th><th>한 줄</th></tr></thead><tbody>${tr}</tbody></table>
 ${source ? `<p>자료: ${escapeHtml(source)}. 위성 수온은 수면 기준이라 물속은 1~3°C 낮을 수 있어요.</p>` : ""}
 <p><a href="${SITE_URL}/when-to-dive">다른 여행지 시즌 보기</a> · <a href="${SITE_URL}/search">다이빙 투어 찾기</a></p>`;
+}
+
+/** /when-to-dive/month/:m — 그 달 평가 '좋음'(4) 이상, 수온 공식 관측 목적지만. */
+export function seasonMonthHtml(dests, rows, month) {
+  const items = dests
+    .filter((d) => seasonIndexable(rows.filter((r) => r.destination_id === d.id)))
+    .map((d) => ({ d, r: rows.find((x) => x.destination_id === d.id && x.month === month) }))
+    .filter((x) => (x.r?.dive_quality ?? 0) >= 4)
+    .sort((a, b) => b.r.dive_quality - a.r.dive_quality)
+    .map(({ d, r }) => `<li><a href="${SITE_URL}${seasonPath(d)}">${escapeHtml(d.name_ko)}</a> — ${escapeHtml(d.country_ko)} · ${QUALITY[r.dive_quality]} · 수온 ${span(r.water_temp_min, r.water_temp_max, "°C")} · 시야 ${span(r.visibility_min, r.visibility_max, "m")}${r.headline ? ` · ${escapeHtml(r.headline)}` : ""}</li>`);
+  const nav = Array.from({ length: 12 }, (_, i) => `<a href="${SITE_URL}/when-to-dive/month/${i + 1}">${i + 1}월</a>`).join(" · ");
+  return `<h1>${month}월 다이빙하기 좋은 곳</h1>
+<p>수온·시야 기준으로 ${month}월 평가가 '좋음' 이상인 국내·해외 다이빙 여행지 ${items.length}곳이에요. 수온은 NOAA 위성 관측 10년 평균이에요.</p>
+<ul>${items.join("")}</ul>
+<p>다른 달: ${nav}</p>
+<p><a href="${SITE_URL}/when-to-dive">전체 시즌 캘린더</a> · <a href="${SITE_URL}/search">다이빙 투어 찾기</a></p>`;
 }

@@ -93,6 +93,7 @@ export default async function handler(req, res) {
       urlEntry(`${BASE_URL}/instructor/${i.id}/profile`, { priority: "0.6" }),
     ),
     urlEntry(`${BASE_URL}/when-to-dive`, { priority: "0.8" }),
+    ...Array.from({ length: 12 }, (_, i) => urlEntry(`${BASE_URL}/when-to-dive/month/${i + 1}`, { priority: "0.7" })),
     ...seasonDests.map((d) => urlEntry(`${BASE_URL}/when-to-dive/${String(d.country_code).toLowerCase()}/${d.slug}`, { priority: "0.7" })),
     ...divePaths().map((p) => urlEntry(`${BASE_URL}${p}`, { priority: p === "/dive" ? "0.8" : "0.7" })),
   ];
