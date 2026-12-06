@@ -728,7 +728,7 @@ export default function Landing() {
         }}
       />
 
-      {/* 3-1. 처음이라면 읽어 보세요 — 기초·안전 글(출처 표기), 카드 → /guide#id */}
+      {/* 3-1. 처음이라면 읽어 보세요 — 기초·안전 글(출처 표기), 카드 → /guide/id */}
       <DiveBasicsRow />
 
       {/* 4. 리브어보드 — 배너 하나. 클릭 시 전용 뷰(Explorer) */}

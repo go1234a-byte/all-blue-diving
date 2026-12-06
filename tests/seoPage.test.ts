@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 // @ts-expect-error — JS 모듈
-import { guideHtml, homeHtml, injectBody, tourBodyHtml, tourListHtml } from "../api/_lib/pageHtml.js";
+import { guideArticleHtml, guideHtml, homeHtml, injectBody, tourBodyHtml, tourListHtml } from "../api/_lib/pageHtml.js";
 
 const tour = (over = {}) => ({ id: "a1", title: "세부 투어", country: "필리핀", site: "세부", start_date: "2027-01-04", end_date: "2027-01-07", base_price: 1000000, ...over });
 
@@ -18,6 +18,15 @@ test("투어 목록: 샘플은 빼고, 표시 가격은 수수료 10% 포함, �
   assert.ok(html.includes("&lt;script&gt;"));
 });
 
+test("가이드 글 하나: 검색어 제목이 h1, 다른 글 링크, 자기 글은 링크 없음", () => {
+  const a = { id: "c", title: "자격", summary: "요약", body: ["본문"], sources: [], checkedAt: "2026-12-06", seo: { title: "스킨스쿠버 자격증", description: "d" } };
+  const b = { id: "f", title: "비행", summary: "s", body: [], sources: [], checkedAt: "2026-12-06", seo: { title: "비행 시간", description: "d" } };
+  const html = guideArticleHtml(a, [a, b], "안내");
+  assert.ok(html.includes("<h1>스킨스쿠버 자격증</h1>"));
+  assert.ok(html.includes('href="https://allbluedive.com/guide/f"'));
+  assert.ok(!html.includes('href="https://allbluedive.com/guide/c"'));
+});
+
 test("투어가 없으면 지역 안내·시즌 캘린더로 안내", () => {
   assert.match(homeHtml([]), /곧 올라옵니다/);
   assert.ok(homeHtml([]).includes("/dive"));
@@ -26,7 +35,7 @@ test("투어가 없으면 지역 안내·시즌 캘린더로 안내", () => {
 
 test("가이드: 제목·출처 링크·확인일이 들어간다", () => {
   const html = guideHtml([{ id: "c", title: "자격", summary: "요약", body: ["본문"], sources: [{ label: "PADI", url: "https://padi.com/" }], checkedAt: "2026-11-08" }], "안내");
-  assert.ok(html.includes("<h2>자격</h2>") && html.includes("https://padi.com/") && html.includes("2026-11-08"));
+  assert.ok(html.includes('<h2><a href="https://allbluedive.com/guide/c">자격</a></h2>') && html.includes("https://padi.com/") && html.includes("2026-11-08"));
 });
 
 test("투어 상세 본문: 제목·장소·날짜·설명", () => {

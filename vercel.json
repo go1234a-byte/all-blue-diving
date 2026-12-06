@@ -10,6 +10,10 @@
       "destination": "/api/page?p=guide"
     },
     {
+      "source": "/guide/:id",
+      "destination": "/api/page?p=guide&id=:id"
+    },
+    {
       "source": "/when-to-dive",
       "destination": "/api/page?p=season"
     },

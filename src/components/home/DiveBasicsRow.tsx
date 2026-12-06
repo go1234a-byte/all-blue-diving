@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { DIVE_BASICS } from "@/content/diveBasics";
 import { handleImageFallback } from "@/lib/image";
 
-/** 홈 "처음이라면 읽어 보세요" — 기초·안전 글 가로줄. 카드 → /guide#글id */
+/** 홈 "처음이라면 읽어 보세요" — 기초·안전 글 가로줄. 카드 → /guide/글id */
 export function DiveBasicsRow() {
   return (
     <section className="ab-basics" aria-labelledby="ab-basics-h">
@@ -16,7 +16,7 @@ export function DiveBasicsRow() {
       </div>
       <div className="ab-basics-row">
         {DIVE_BASICS.map((g) => (
-          <Link key={g.id} to={`/guide#${g.id}`} className="ab-basic">
+          <Link key={g.id} to={`/guide/${g.id}`} className="ab-basic">
             <img src={g.image} alt="" onError={handleImageFallback} loading="lazy" />
             <h3>{g.title}</h3>
             <p>{g.summary}</p>

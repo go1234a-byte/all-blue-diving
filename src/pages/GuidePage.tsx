@@ -1,17 +1,23 @@
 import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { DIVE_BASICS, DIVE_BASICS_NOTICE } from "@/content/diveBasics";
 import { handleImageFallback } from "@/lib/image";
 
-/** /guide — 다이빙 기초·안전 글 모음. 홈 "처음이라면 읽어 보세요"에서 #글id 로 들어온다. */
+/** /guide — 다이빙 기초·안전 글 모음, /guide/:id — 글 하나(글마다 검색어 제목). */
 const GuidePage = () => {
-  usePageMeta({
-    title: "스쿠버다이빙 자격증 종류·오픈워터 기간·체험 다이빙 차이 - 다이빙 기초 가이드",
-    description: "오픈워터 자격증 기간, 체험 다이빙과 펀 다이빙의 차이, 자격증 종류와 순서, 다이빙 후 비행까지 출처와 함께 정리했어요.",
-    path: "/guide",
-  });
+  const { id } = useParams();
+  const article = id ? DIVE_BASICS.find((g) => g.id === id) : undefined;
+  usePageMeta(
+    article
+      ? { title: article.seo.title, description: article.seo.description, path: `/guide/${article.id}` }
+      : {
+          title: "스킨스쿠버 자격증 종류·오픈워터 기간·체험다이빙 차이 - 다이빙 기초 가이드",
+          description: "스킨스쿠버(스쿠버다이빙) 자격증 종류와 순서, 오픈워터 기간, 체험다이빙과 펀다이빙의 차이, 다이빙 후 비행까지 출처와 함께 정리했어요.",
+          path: "/guide",
+        },
+  );
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -20,21 +26,36 @@ const GuidePage = () => {
     return () => window.clearTimeout(id);
   }, [hash]);
 
+  if (id && !article) return <Navigate to="/guide" replace />;
+  const shown = article ? [article] : DIVE_BASICS;
+
   return (
     <div className="min-h-screen bg-background" style={{ wordBreak: "keep-all" }}>
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <Link to="/" className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+        <Link to={article ? "/guide" : "/"} className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" />
-          홈으로
+          {article ? "다이빙 기초 가이드" : "홈으로"}
         </Link>
-        <h1 className="mb-2 text-3xl font-bold tracking-tight text-foreground">다이빙 기초·안전 가이드</h1>
-        <p className="mb-10 text-base text-muted-foreground">떠나기 전에 알아 둘 것들. {DIVE_BASICS_NOTICE}</p>
+        {article ? (
+          <p className="mb-6 text-sm text-muted-foreground">{DIVE_BASICS_NOTICE}</p>
+        ) : (
+          <>
+            <h1 className="mb-2 text-3xl font-bold tracking-tight text-foreground">다이빙 기초·안전 가이드</h1>
+            <p className="mb-10 text-base text-muted-foreground">떠나기 전에 알아 둘 것들. {DIVE_BASICS_NOTICE}</p>
+          </>
+        )}
 
         <div className="space-y-14">
-          {DIVE_BASICS.map((g) => (
+          {shown.map((g) => (
             <article key={g.id} id={g.id} className="scroll-mt-20">
               <img src={g.image} alt="" onError={handleImageFallback} loading="lazy" className="mb-5 aspect-[16/9] w-full rounded-2xl object-cover" />
-              <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground">{g.title}</h2>
+              {article ? (
+                <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground">{g.title}</h1>
+              ) : (
+                <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground">
+                  <Link to={`/guide/${g.id}`} className="hover:underline">{g.title}</Link>
+                </h2>
+              )}
               <div className="space-y-3 text-base leading-relaxed text-foreground">
                 {g.body.map((p, i) => <p key={i}>{p}</p>)}
               </div>
@@ -55,6 +76,16 @@ const GuidePage = () => {
             </article>
           ))}
         </div>
+        {article && (
+          <nav className="mt-14 border-t pt-8">
+            <h2 className="mb-4 text-lg font-bold text-foreground">다른 다이빙 기초 가이드</h2>
+            <ul className="space-y-2 text-base">
+              {DIVE_BASICS.filter((g) => g.id !== article.id).map((g) => (
+                <li key={g.id}><Link to={`/guide/${g.id}`} className="text-foreground underline-offset-2 hover:underline">{g.title}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </div>
   );

@@ -166,6 +166,7 @@ export const routers = [
       },
       { path: "terms", name: "terms", element: <TermsPage /> },
       { path: "guide", name: "guide", element: <GuidePage /> },
+      { path: "guide/:id", name: "guide-article", element: <GuidePage /> },
       { path: "privacy", name: "privacy", element: <PrivacyPage /> },
       { path: "divecomputer-privacy", name: "divecomputer-privacy", element: <DiveComputerPrivacyPage /> },
       { path: "refund-policy", name: "refund-policy", element: <RefundPolicyPage /> },

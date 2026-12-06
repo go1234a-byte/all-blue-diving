@@ -11,7 +11,7 @@ const out = join(tmpdir(), `diveBasics-${process.pid}.mjs`);
 await build({ entryPoints: ["src/content/diveBasics.ts"], bundle: true, format: "esm", platform: "node", outfile: out, logLevel: "error" });
 const { DIVE_BASICS, DIVE_BASICS_NOTICE } = await import(pathToFileURL(out).href);
 const body = `// 자동 생성 — scripts/gen-crawl-data.mjs (npm run build 때마다 다시 만들어집니다). 직접 고치지 마세요.\nexport const DIVE_BASICS = ${JSON.stringify(
-  DIVE_BASICS.map(({ id, title, summary, body, sources, checkedAt }) => ({ id, title, summary, body, sources, checkedAt })),
+  DIVE_BASICS.map(({ id, title, summary, body, sources, checkedAt, seo }) => ({ id, title, summary, body, sources, checkedAt, seo })),
   null,
   2,
 )};\nexport const DIVE_BASICS_NOTICE = ${JSON.stringify(DIVE_BASICS_NOTICE)};\n`;

@@ -11,6 +11,8 @@ export interface DiveBasic {
   image: string;
   sources: { label: string; url: string }[];
   checkedAt: string;
+  /** /guide/:id 검색 제목·설명 — 네이버 월 검색량 많은 말 기준(.planning/seo/2026-12-06_검색량.md). */
+  seo: { title: string; description: string };
 }
 
 const CHECKED = "2026-11-08";
@@ -31,6 +33,7 @@ export const DIVE_BASICS: DiveBasic[] = [
       { label: "Wikipedia — Advanced Open Water Diver", url: "https://en.wikipedia.org/wiki/Advanced_Open_Water_Diver" },
     ],
     checkedAt: CHECKED,
+    seo: { title: "오픈워터 어드밴스드 차이 — 스킨스쿠버 자격증 단계별 수심·조건", description: "오픈워터는 18m, 어드밴스드는 30m까지. 스쿠버다이빙(스킨스쿠버) 자격증 두 단계의 차이와 어떤 투어에 어떤 자격이 필요한지 정리했어요." },
   },
   {
     id: "flying",
@@ -47,6 +50,7 @@ export const DIVE_BASICS: DiveBasic[] = [
       { label: "DAN 비행 워크숍 요약(PDF)", url: "https://dan.org/wp-content/uploads/2020/07/fad_proceedingsummary_final.pdf" },
     ],
     checkedAt: CHECKED,
+    seo: { title: "다이빙 후 비행기 몇 시간 뒤에 타나요 — 스쿠버다이빙 비행 금지 시간", description: "스쿠버다이빙 뒤 비행기는 한 번 다이빙했다면 최소 12시간, 여러 번·여러 날이면 최소 18시간 쉬라는 DAN 권고와 PADI 기준을 정리했어요. 해외 다이빙 여행 일정 짤 때 확인하세요." },
   },
   {
     id: "freedive-buddy",
@@ -63,6 +67,7 @@ export const DIVE_BASICS: DiveBasic[] = [
       { label: "SSI — 프리다이빙의 위험과 대처", url: "https://www.divessi.com/en/blog/risks-of-freediving-9948.html" },
     ],
     checkedAt: CHECKED,
+    seo: { title: "프리다이빙 혼자 하면 안 되는 이유 — 버디 시스템 안전 수칙", description: "프리다이빙은 반드시 버디와 함께. 한 명이 내려가면 한 명은 수면에서 지켜보는 방식과 프리다이빙 강습·체험 전에 알아 둘 안전 수칙을 정리했어요." },
   },
   {
     id: "packing",
@@ -76,6 +81,7 @@ export const DIVE_BASICS: DiveBasic[] = [
     image: "/landing/coral.webp",
     sources: [],
     checkedAt: CHECKED,
+    seo: { title: "다이빙 투어 준비물 — 해외 스쿠버·프리다이빙 여행 체크리스트", description: "해외 다이빙 투어 준비물 체크리스트. 자격증 카드·로그북, 마스크·스노클, 래시가드, 멀미약, 다이빙 보험까지 스쿠버다이빙·프리다이빙 여행 전에 챙길 것을 정리했어요." },
   },
   {
     id: "liveaboard-first",
@@ -89,6 +95,7 @@ export const DIVE_BASICS: DiveBasic[] = [
     image: "/landing/whale.webp",
     sources: [],
     checkedAt: CHECKED,
+    seo: { title: "리브어보드란? — 다이빙 리브어보드 처음 갈 때 확인할 것", description: "리브어보드는 배에서 먹고 자며 하루 여러 번 다이빙하는 여행이에요. 처음 갈 때 확인할 참가 조건(최소 로그 수·자격)과 멀미 대비를 정리했어요." },
   },
   {
     id: "open-water-days",
@@ -102,6 +109,7 @@ export const DIVE_BASICS: DiveBasic[] = [
     image: "/landing/coral.webp",
     sources: [{ label: "PADI — 스쿠버 다이버와 오픈워터 다이버의 차이", url: "https://www.padi.com/us/en/blog/whats-the-difference-between-scuba-diver-and-open-water-diver" }],
     checkedAt: "2026-12-06",
+    seo: { title: "오픈워터 자격증 기간·과정 — 스킨스쿠버 자격증 며칠 걸리나요", description: "오픈워터 자격증은 보통 3~4일. 이론·수영장·바다 실습으로 이어지는 스쿠버다이빙(스킨스쿠버) 첫 자격증 과정과 해외에서 따는 방법을 정리했어요." },
   },
   {
     id: "discover-vs-fun",
@@ -118,6 +126,7 @@ export const DIVE_BASICS: DiveBasic[] = [
       { label: "PADI — 체험 다이빙에서 오픈워터로 이어가기", url: "https://www.padi.com/us/en/blog/how-to-progress-from-discover-scuba-diving-to-padi-open-water-diver" },
     ],
     checkedAt: "2026-12-06",
+    seo: { title: "체험다이빙 펀다이빙 차이 — 자격증 없이 스쿠버다이빙 하는 법", description: "체험다이빙은 자격증 없이 최대 12m까지 강사와 함께, 펀다이빙은 오픈워터 이상 자격증이 있어야 해요. 두 다이빙의 차이와 체험 후 자격증으로 이어가는 법을 정리했어요." },
   },
   {
     id: "cert-levels",
@@ -131,6 +140,7 @@ export const DIVE_BASICS: DiveBasic[] = [
     image: "/landing/coral.webp",
     sources: [{ label: "PADI 블로그 — 오픈워터와 어드밴스드의 수심", url: "https://blog.padi.com/how-deep-can-open-water-vs-advanced-divers-go/" }],
     checkedAt: "2026-12-06",
+    seo: { title: "스킨스쿠버 자격증 종류와 순서 — 오픈워터·어드밴스드·레스큐·다이브마스터", description: "스쿠버다이빙(스킨스쿠버) 자격증 종류: 체험 → 오픈워터 → 어드밴스드 → 레스큐 → 다이브마스터. PADI·SSI 단계와 수심 기준을 정리했어요." },
   },
 ];
 

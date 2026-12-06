@@ -7,6 +7,7 @@
 
 import fs from "fs";
 import path from "path";
+import { DIVE_BASICS } from "./_lib/crawlData.js";
 
 const SUPABASE_URL = "https://fffslvvligcpadkcyzvo.supabase.co";
 const SUPABASE_ANON_KEY =
@@ -92,6 +93,7 @@ export default async function handler(req, res) {
     ...instructors.map((i) =>
       urlEntry(`${BASE_URL}/instructor/${i.id}/profile`, { priority: "0.6" }),
     ),
+    ...DIVE_BASICS.map((a) => urlEntry(`${BASE_URL}/guide/${a.id}`, { priority: "0.6" })),
     urlEntry(`${BASE_URL}/when-to-dive`, { priority: "0.8" }),
     ...Array.from({ length: 12 }, (_, i) => urlEntry(`${BASE_URL}/when-to-dive/month/${i + 1}`, { priority: "0.7" })),
     ...seasonDests.map((d) => urlEntry(`${BASE_URL}/when-to-dive/${String(d.country_code).toLowerCase()}/${d.slug}`, { priority: "0.7" })),
