@@ -8,8 +8,8 @@ import { handleImageFallback } from "@/lib/image";
 /** /guide — 다이빙 기초·안전 글 모음. 홈 "처음이라면 읽어 보세요"에서 #글id 로 들어온다. */
 const GuidePage = () => {
   usePageMeta({
-    title: "다이빙 기초·안전 가이드",
-    description: "자격증 수심, 다이빙 후 비행, 프리다이빙 버디 등 떠나기 전에 알아 둘 것들을 출처와 함께 정리했어요.",
+    title: "스쿠버다이빙 자격증 종류·오픈워터 기간·체험 다이빙 차이 - 다이빙 기초 가이드",
+    description: "오픈워터 자격증 기간, 체험 다이빙과 펀 다이빙의 차이, 자격증 종류와 순서, 다이빙 후 비행까지 출처와 함께 정리했어요.",
     path: "/guide",
   });
   const { hash } = useLocation();

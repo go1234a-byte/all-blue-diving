@@ -7,7 +7,7 @@ import { bestMonths, guideHtml, homeHtml, injectBody, searchHtml, seasonDestHtml
 const META = {
   home: { path: "/", title: "올블루 다이빙 투어 ALL BLUE - 국내·해외 스쿠버·프리다이빙 투어 비교·예약", description: "올블루(ALL BLUE) 다이빙 투어 — 제주·필리핀·인도네시아·일본·몰디브 등 국내·해외 스쿠버다이빙·프리다이빙 투어를 강사별로 한 곳에서 비교하고 예약하세요." },
   search: { path: "/search", title: "다이빙 투어 검색 | 올블루 ALL BLUE", description: "나라·월·활동(스쿠버/프리다이빙)별로 전 세계 다이빙 투어를 비교하고 바로 예약하세요." },
-  guide: { path: "/guide", title: "다이빙 기초·안전 가이드 | 올블루 ALL BLUE", description: "오픈워터와 어드밴스드의 차이, 준비물, 비행 전 휴식까지 처음 다이빙하는 분을 위한 기초·안전 가이드." },
+  guide: { path: "/guide", title: "스쿠버다이빙 자격증 종류·오픈워터 기간·체험 다이빙 차이 - 다이빙 기초 가이드 | 올블루 ALL BLUE", description: "오픈워터 자격증은 며칠 걸리는지, 체험 다이빙과 펀 다이빙의 차이, 자격증 종류와 순서, 다이빙 후 비행기·준비물까지 처음 다이빙하는 분을 위한 기초·안전 가이드." },
   // 약관 3종: 본문은 앱이 그린다. head만 바꿔서 홈의 canonical·제목을 물려받지 않게 한다
   // (그대로 두면 구글이 "홈의 대체 페이지"로 보고 색인에서 뺀다).
   terms: { path: "/terms", title: "이용약관 | 올블루 ALL BLUE", description: "올블루(ALL BLUE) 다이빙 투어 예약 서비스 이용약관입니다." },

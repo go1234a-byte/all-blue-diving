@@ -86,6 +86,61 @@ export const DIVE_BASICS = [
     ],
     "sources": [],
     "checkedAt": "2026-11-08"
+  },
+  {
+    "id": "open-water-days",
+    "title": "오픈워터 자격증, 며칠 걸리고 어떻게 따나요",
+    "summary": "이론 → 수영장(제한수역) → 바다 실습 순서로, 보통 3~4일 걸려요.",
+    "body": [
+      "PADI 오픈워터는 이론 공부(온라인 이러닝 또는 교실), 수영장 같은 제한수역 실습, 바다 실습 다이빙 4회로 이뤄지고 보통 3~4일 걸립니다.",
+      "이론을 출발 전에 온라인으로 끝내 두면 현지에서는 실습만 하면 돼서 여행 일정이 짧아집니다.",
+      "비용은 나라·지역·다이빙샵마다 크게 다르고 교재·장비 대여·보트 비용 포함 여부도 다르니, 투어 상세의 \"포함 사항\"을 꼭 비교하세요."
+    ],
+    "sources": [
+      {
+        "label": "PADI — 스쿠버 다이버와 오픈워터 다이버의 차이",
+        "url": "https://www.padi.com/us/en/blog/whats-the-difference-between-scuba-diver-and-open-water-diver"
+      }
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  {
+    "id": "discover-vs-fun",
+    "title": "체험 다이빙과 펀 다이빙, 무엇이 다른가요",
+    "summary": "체험은 자격증 없이 강사와 함께, 펀 다이빙은 자격증이 있는 다이버가 즐기는 다이빙이에요.",
+    "body": [
+      "체험 다이빙(PADI 디스커버 스쿠버 다이빙)은 자격증 없이 할 수 있고, 최대 12m까지 강사가 처음부터 끝까지 곁에서 함께합니다.",
+      "펀 다이빙은 오픈워터 이상 자격증이 있는 다이버가 가이드와 함께 즐기는 다이빙입니다. 자격에 따라 내려갈 수 있는 수심이 다릅니다.",
+      "체험 다이빙에서 한 실습은 1년 안에 오픈워터 과정을 시작하면 이어서 인정받을 수 있으니, 체험 후 자격증을 생각한다면 강사에게 물어보세요."
+    ],
+    "sources": [
+      {
+        "label": "PADI — 디스커버 스쿠버 다이빙 자주 묻는 질문",
+        "url": "https://www.padi.com/us/en/blog/discover-scuba-diving-faqs"
+      },
+      {
+        "label": "PADI — 체험 다이빙에서 오픈워터로 이어가기",
+        "url": "https://www.padi.com/us/en/blog/how-to-progress-from-discover-scuba-diving-to-padi-open-water-diver"
+      }
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  {
+    "id": "cert-levels",
+    "title": "스쿠버다이빙 자격증 종류와 순서",
+    "summary": "체험 → 오픈워터 → 어드밴스드 → 레스큐 → 다이브마스터 순서로 올라가요.",
+    "body": [
+      "처음엔 체험 다이빙이나 오픈워터(최대 18m)로 시작합니다. 다음 단계인 어드밴스드를 마치면 30m까지 넓어집니다.",
+      "그 위로 응급 상황 대처를 배우는 레스큐, 다른 다이버를 이끄는 다이브마스터, 가르칠 수 있는 강사 과정이 있습니다.",
+      "PADI·SSI 등 교육 단체마다 이름은 조금 달라도 단계 구성은 비슷하고, 대부분의 투어는 서로의 자격증을 인정합니다. 투어 상세의 \"필요 자격\"을 확인하세요."
+    ],
+    "sources": [
+      {
+        "label": "PADI 블로그 — 오픈워터와 어드밴스드의 수심",
+        "url": "https://blog.padi.com/how-deep-can-open-water-vs-advanced-divers-go/"
+      }
+    ],
+    "checkedAt": "2026-12-06"
   }
 ];
 export const DIVE_BASICS_NOTICE = "일반 안내이며 의료·안전 판단을 대신하지 않습니다. 개인 상황은 강사·의사와 상의하세요.";
