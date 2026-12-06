@@ -13,6 +13,8 @@ const CHECKED_3 = "2026-11-11";
 const CHECKED_4 = "2026-11-11";
 /** 5차 확인 — 검토 기록: .planning/content-review/2026-11-11_검토요청_5차.md */
 const CHECKED_5 = "2026-11-11";
+/** 6차 확인(보홀) — 검토 기록: .planning/content-review/2026-12-06_보홀_초안.md */
+const CHECKED_6 = "2026-12-06";
 
 export const VERIFIED_WATER: Record<string, { water: string; verified: { checkedAt: string; sources: string[] } }> = {
   jeju: {
@@ -234,5 +236,9 @@ export const VERIFIED_WATER: Record<string, { water: string; verified: { checked
   fuji_lakes: {
     water: "해발 약 900m 고소 다이빙 · 1년 내내 차가움(겨울 최저 약 4°C) · 드라이슈트·고소 다이빙 자격 필요",
     verified: { checkedAt: CHECKED_5, sources: ["https://blog.padi.com/freshwater-diving-japan/", "https://en.wikipedia.org/wiki/Lake_Motosu", "https://www.diveoclock.com/destinations/Asia/Japan/Fuji/"] },
+  },
+  bohol: {
+    water: "수온 약 26–29°C · 시야 대략 15–30m (11~5월에 더 맑음)",
+    verified: { checkedAt: CHECKED_6, sources: ["https://www.abrahamtours.com/philippines/diving-in-bohol-balicasag-island-best-panglao-dive-sites/", "https://www.dive-the-world.com/diving-sites-philippines-bohol.php", "https://www.panglaotourism.com/balicasag-island/"] },
   },
 };

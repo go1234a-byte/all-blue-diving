@@ -370,6 +370,17 @@ export const DIVE_POINTS: Record<string, DivePoint> = {
     ["/landing/coral.webp", "/landing/turtle.webp"],
     [{ name: "파나그사마 하우스 리프", desc: "[대물] 연중 상주하는 수백만 마리 정어리떼(사딘런)." },
      { name: "페스카도르 섬", desc: "[지형] \"대성당\"이라 불리는 수직 동굴 지형, 운 좋으면 상어." }], false, "세부 막탄공항 도착 후 차량으로 약 3시간"),
+  bohol: P("bohol", "필리핀 · 보홀 (팡라오)", "보트로 10분, 바다거북이 기다리는 섬", "/landing/turtle.webp",
+    "팡라오 앞바다 발리카삭 섬의 직벽과 바다거북, 정어리 떼를 보트로 10~40분이면 만나는 곳.",
+    "수온 26–29°C · 시야 15–30m (예시)", ["바다거북", "정어리 떼", "잭피시 떼"],
+    "체험·오픈워터부터 가능 · 깊은 직벽 포인트는 어드밴스드 권장",
+    "알로나 비치에서 보트로 발리카삭 섬까지 가까워 하루 2~3번 다이빙이 쉽다. 바다가 잔잔하고 시야가 좋은 시기는 대략 11월~5월.",
+    ["/landing/coral.webp", "/landing/scuba1.webp"],
+    [{ name: "발리카삭 섬 직벽", desc: "[지형] 해양보호구역. 직벽을 따라 바다거북과 잭피시." },
+     { name: "발리카삭 섬 주변", desc: "[대물] 정어리 떼." },
+     { name: "알로나 비치 하우스 리프", desc: "[마크로] 팡라오 섬 앞, 보트로 가까운 하우스 리프." },
+     { name: "카빌라오 섬", desc: "[지형] 직벽 다이빙(하루 투어)." }], false,
+    "인천·부산에서 보홀 팡라오 국제공항 직항(계절 운항일 수 있음) 또는 세부 경유 후 페리 약 2시간"),
   coron: P("coron", "필리핀 · 코론 (팔라완)", "2차대전 침몰선 여러 척이 한 바다에", "/landing/descend.webp",
     "동남아 난파선 다이빙의 성지 — 2차대전 당시 침몰한 일본 함선 다수.",
     "수온 27–30°C · 시야 10–25m (예시)", ["연산호로 덮인 선체", "바라쿠다", "그루퍼"],
@@ -561,15 +572,15 @@ for (const [id, v] of Object.entries(VERIFIED_WATER)) if (DIVE_POINTS[id]) Objec
 
 export const GUIDE_BY_MONTH: string[][] = [
   // 1월
-  ["jeju", "kerama", "okinoerabu", "malapascua", "yonaguni", "moalboal", "coron", "xiaoliuqiu", "condao", "tulamben", "subic", "maldives", "galapagos", "rajaampat", "similan", "socorro", "sipadan", "bonaire", "cayman", "belize", "mozambique", "cenotes", "fuji_lakes", "ojamo", "hongcheon_ice", "baekdam_ice"],
+  ["jeju", "kerama", "okinoerabu", "malapascua", "yonaguni", "moalboal", "bohol", "coron", "xiaoliuqiu", "condao", "tulamben", "subic", "maldives", "galapagos", "rajaampat", "similan", "socorro", "sipadan", "bonaire", "cayman", "belize", "mozambique", "cenotes", "fuji_lakes", "ojamo", "hongcheon_ice", "baekdam_ice"],
   // 2월
-  ["jeju", "kerama", "okinoerabu", "malapascua", "yonaguni", "moalboal", "coron", "xiaoliuqiu", "condao", "tulamben", "subic", "ogasawara", "maldives", "mafia", "rajaampat", "similan", "socorro", "palau", "tubbataha", "bonaire", "cayman", "belize", "baikal", "cenotes", "ojamo", "hongcheon_ice", "baekdam_ice"],
+  ["jeju", "kerama", "okinoerabu", "malapascua", "yonaguni", "moalboal", "bohol", "coron", "xiaoliuqiu", "condao", "tulamben", "subic", "ogasawara", "maldives", "mafia", "rajaampat", "similan", "socorro", "palau", "tubbataha", "bonaire", "cayman", "belize", "baikal", "cenotes", "ojamo", "hongcheon_ice", "baekdam_ice"],
   // 3월
-  ["jeju", "kerama", "okinoerabu", "malapascua", "moalboal", "coron", "puerto_galera", "xiaoliuqiu", "condao", "tulamben", "subic", "ogasawara", "tubbataha", "rajaampat", "similan", "socorro", "redsea", "maldives", "palau", "ningaloo", "sudan", "redsea_north", "baikal", "cenotes"],
+  ["jeju", "kerama", "okinoerabu", "malapascua", "moalboal", "bohol", "coron", "puerto_galera", "xiaoliuqiu", "condao", "tulamben", "subic", "ogasawara", "tubbataha", "rajaampat", "similan", "socorro", "redsea", "maldives", "palau", "ningaloo", "sudan", "redsea_north", "baikal", "cenotes"],
   // 4월
-  ["jeju", "kerama", "okinoerabu", "malapascua", "moalboal", "anilao", "apo_dumaguete", "boracay", "condao", "tulamben", "taiwan_islands", "tubbataha", "rajaampat", "similan", "socorro", "redsea", "palau", "komodo", "maratua", "ningaloo", "fiji", "sudan", "redsea_north", "nagara", "cenotes"],
+  ["jeju", "kerama", "okinoerabu", "malapascua", "moalboal", "bohol", "anilao", "apo_dumaguete", "boracay", "condao", "tulamben", "taiwan_islands", "tubbataha", "rajaampat", "similan", "socorro", "redsea", "palau", "komodo", "maratua", "ningaloo", "fiji", "sudan", "redsea_north", "nagara", "cenotes"],
   // 5월
-  ["jeju", "okinoerabu", "ulleung", "izu_mikomoto", "anilao", "apo_dumaguete", "moalboal", "boracay", "condao", "tulamben", "taiwan_islands", "palau", "tubbataha", "redsea", "rajaampat", "socorro", "komodo", "maratua", "sipadan", "ningaloo", "fiji", "silfra", "malta", "redsea_north", "nagara", "cenotes"],
+  ["jeju", "okinoerabu", "ulleung", "izu_mikomoto", "anilao", "apo_dumaguete", "moalboal", "bohol", "boracay", "condao", "tulamben", "taiwan_islands", "palau", "tubbataha", "redsea", "rajaampat", "socorro", "komodo", "maratua", "sipadan", "ningaloo", "fiji", "silfra", "malta", "redsea_north", "nagara", "cenotes"],
   // 6월
   ["jeju", "namhae", "seohae", "ulleung", "izu_mikomoto", "anilao", "moalboal", "boracay", "puerto_galera", "tulamben", "taiwan_islands", "redsea", "komodo", "maratua", "cocos", "palau", "sipadan", "socorro", "seychelles", "ningaloo", "gbr", "aliwal", "frenchpolynesia", "silfra", "malta", "redsea_north", "nagara", "fuji_lakes", "shikotsu"],
   // 7월
@@ -581,7 +592,7 @@ export const GUIDE_BY_MONTH: string[][] = [
   // 10월
   ["jeju", "donghae", "kerama", "okinoerabu", "ishigaki", "moalboal", "anilao", "coron", "puerto_galera", "condao", "tulamben", "sipadan", "maldives_baa", "rajaampat", "komodo", "maratua", "similan", "redsea", "mafia", "aliwal", "frenchpolynesia", "azores", "lembeh", "mozambique", "sudan", "cenotes"],
   // 11월
-  ["jeju", "donghae", "kerama", "okinoerabu", "malapascua", "moalboal", "coron", "xiaoliuqiu", "condao", "tulamben", "boracay", "subic", "similan", "socorro", "rajaampat", "maldives", "sipadan", "palau", "mafia", "cayman", "belize", "bonaire", "mozambique", "lembeh", "cenotes", "fuji_lakes"],
+  ["jeju", "donghae", "kerama", "okinoerabu", "malapascua", "moalboal", "bohol", "coron", "xiaoliuqiu", "condao", "tulamben", "boracay", "subic", "similan", "socorro", "rajaampat", "maldives", "sipadan", "palau", "mafia", "cayman", "belize", "bonaire", "mozambique", "lembeh", "cenotes", "fuji_lakes"],
   // 12월
-  ["jeju", "kerama", "okinoerabu", "malapascua", "yonaguni", "moalboal", "coron", "xiaoliuqiu", "condao", "tulamben", "subic", "similan", "socorro", "rajaampat", "maldives", "redsea", "palau", "mafia", "cayman", "belize", "bonaire", "mozambique", "cenotes", "fuji_lakes", "ojamo"],
+  ["jeju", "kerama", "okinoerabu", "malapascua", "yonaguni", "moalboal", "bohol", "coron", "xiaoliuqiu", "condao", "tulamben", "subic", "similan", "socorro", "rajaampat", "maldives", "redsea", "palau", "mafia", "cayman", "belize", "bonaire", "mozambique", "cenotes", "fuji_lakes", "ojamo"],
 ];
