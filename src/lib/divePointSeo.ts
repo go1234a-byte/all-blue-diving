@@ -133,9 +133,13 @@ export function divePointPath(id: string): string {
 
 export function divePointMeta(point: DivePoint) {
   const months = formatMonthRanges(recommendedMonths(point.id));
-  const title = `${point.region} 다이빙 가이드${months ? ` — 추천 시기 ${months}` : ""}`;
+  // 사람들이 실제로 치는 검색어("모알보알 다이빙 포인트", "팔라우 다이빙 시즌", "… 수온")에 맞춰
+  // 짧은 지역명 + 포인트·시즌·수온을 제목 앞에 둔다(자동완성 조사 2026-12-06).
+  const short = divePointShortName(point);
+  const place = point.region.replace(/\s*·\s*/g, " ");
+  const title = `${short} 다이빙 포인트·시즌${point.verified ? "·수온" : ""} — ${place} 다이빙 가이드${months ? ` (추천 ${months})` : ""}`;
   const life = point.life.slice(0, 3).join("·");
-  const description = `${point.oneLiner} ${life ? `${life} 등을 만날 수 있는 ` : ""}${point.region}의 시즌·${point.verified ? "수온·" : ""}대표 포인트·추천 레벨을 정리했습니다.`
+  const description = `${short} 다이빙 시즌·포인트 정리. ${point.oneLiner} ${life ? `${life} 등을 만날 수 있는 ` : ""}${point.region}의 시즌·${point.verified ? "수온·" : ""}대표 포인트·추천 레벨을 정리했습니다.`
     .replace(/\s+/g, " ")
     .trim();
   return {
@@ -146,8 +150,15 @@ export function divePointMeta(point: DivePoint) {
   };
 }
 
+/** "필리핀 · 모알보알 (세부)" → "모알보알", "몰디브 (센트럴 아톨)" → "몰디브", "갈라파고스, 에콰도르" → "갈라파고스". */
+export function divePointShortName(point: DivePoint): string {
+  const parts = point.region.split(/\s*·\s*/);
+  const name = parts.length > 1 ? parts[1] : parts[0];
+  return name.replace(/\s*\(.*$/, "").split(",")[0].trim();
+}
+
 export const DIVE_INDEX_META = {
-  title: "다이빙 포인트 가이드 — 월별 추천 다이빙 여행지",
+  title: "해외·국내 다이빙 명소·포인트 가이드 — 월별 추천 다이빙 여행지·시즌",
   description:
     "몰디브·팔라우·필리핀·제주까지, 월별로 다이빙하기 좋은 국내외 다이빙 포인트의 시즌·해양생물·추천 레벨을 한눈에 비교하세요.",
   path: "/dive",

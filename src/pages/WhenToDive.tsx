@@ -249,7 +249,7 @@ export const WhenToDiveDestination = () => {
   const destRows = dest ? (data?.rows ?? []).filter((r) => r.destination_id === dest.id) : [];
   // 수온이 전부 위성 공식 관측인 곳만 검색에 연다("대략" 자료는 숨김) — api/_lib/pageHtml.js seasonIndexable 과 같은 기준
   usePageMeta({
-    title: `${dest?.name_ko ?? "목적지"} 다이빙 시기·수온 - 언제 갈까?`,
+    title: `${dest?.name_ko ?? "목적지"} 다이빙 시즌·시기·수온 - 언제 갈까?`,
     description: `${dest?.name_ko ?? ""} 달마다 수온·시야·추천 시기와 출발 투어`,
     path: dest ? `/when-to-dive/${dest.country_code.toLowerCase()}/${dest.slug}` : undefined,
     noindex: !destRows.length || destRows.some((r) => r.confidence !== "OFFICIAL"),

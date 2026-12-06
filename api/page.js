@@ -34,7 +34,7 @@ async function seasonPage(slug) {
   return {
     meta: {
       path: seasonPath(d),
-      title: `${d.name_ko} 다이빙 시기·수온 - 언제 갈까? | 올블루 ALL BLUE`,
+      title: `${d.name_ko} 다이빙 시즌·시기·수온 - 언제 갈까? | 올블루 ALL BLUE`,
       description: `${d.name_ko}(${d.country_ko}) 다이빙${best.length ? ` 추천 달은 ${best.map((m) => `${m}월`).join(", ")}` : ""}. 달마다 수온·시야와 출발하는 투어를 확인하세요.`,
       noindex: !seasonIndexable(rows),
     },
