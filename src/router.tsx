@@ -22,6 +22,7 @@ import BusinessInquiryPage from "./pages/BusinessInquiryPage";
 import InstructorApplication from "./pages/InstructorApplication";
 import TermsPage from "./pages/TermsPage";
 import GuidePage from "./pages/GuidePage";
+import ActivityHubPage from "./pages/ActivityHubPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import DiveComputerPrivacyPage from "./pages/DiveComputerPrivacyPage";
 import RefundPolicyPage from "./pages/RefundPolicyPage";
@@ -78,6 +79,8 @@ export const routers = [
       { path: "naver-callback", name: "naver-callback", element: <NaverCallback /> },
       { path: "search", name: "search", element: <Search /> },
       { path: "dive", name: "dive-guide", element: <DiveGuideIndex /> },
+      { path: "freediving", name: "hub-freediving", element: <ActivityHubPage hubId="freediving" /> },
+      { path: "scuba", name: "hub-scuba", element: <ActivityHubPage hubId="scuba" /> },
       { path: "dive/:id", name: "dive-point", element: <DivePointPage /> },
       { path: "tour/:tourId", name: "tour-detail", element: <TourDetail /> },
       { path: "when-to-dive", name: "when-to-dive", element: <WhenToDive /> },

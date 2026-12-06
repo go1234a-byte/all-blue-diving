@@ -41,7 +41,11 @@ const GuidePage = () => {
         ) : (
           <>
             <h1 className="mb-2 text-3xl font-bold tracking-tight text-foreground">다이빙 기초·안전 가이드</h1>
-            <p className="mb-10 text-base text-muted-foreground">떠나기 전에 알아 둘 것들. {DIVE_BASICS_NOTICE}</p>
+            <p className="mb-4 text-base text-muted-foreground">떠나기 전에 알아 둘 것들. {DIVE_BASICS_NOTICE}</p>
+            <p className="mb-10 flex gap-4 text-sm font-semibold">
+              <Link to="/scuba" className="underline underline-offset-2">스쿠버다이빙(스킨스쿠버) 모아 보기 →</Link>
+              <Link to="/freediving" className="underline underline-offset-2">프리다이빙 모아 보기 →</Link>
+            </p>
           </>
         )}
 

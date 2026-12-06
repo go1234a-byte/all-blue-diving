@@ -18,11 +18,11 @@ test("투어 목록: 샘플은 빼고, 표시 가격은 수수료 10% 포함, �
   assert.ok(html.includes("&lt;script&gt;"));
 });
 
-test("가이드 글 하나: 검색어 제목이 h1, 다른 글 링크, 자기 글은 링크 없음", () => {
+test("가이드 글 하나: 화면과 같은 제목이 h1, 다른 글 링크, 자기 글은 링크 없음", () => {
   const a = { id: "c", title: "자격", summary: "요약", body: ["본문"], sources: [], checkedAt: "2026-12-06", seo: { title: "스킨스쿠버 자격증", description: "d" } };
   const b = { id: "f", title: "비행", summary: "s", body: [], sources: [], checkedAt: "2026-12-06", seo: { title: "비행 시간", description: "d" } };
   const html = guideArticleHtml(a, [a, b], "안내");
-  assert.ok(html.includes("<h1>스킨스쿠버 자격증</h1>"));
+  assert.ok(html.includes("<h1>자격</h1>"));
   assert.ok(html.includes('href="https://allbluedive.com/guide/f"'));
   assert.ok(!html.includes('href="https://allbluedive.com/guide/c"'));
 });

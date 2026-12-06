@@ -49,7 +49,7 @@ export function guideHtml(articles, notice) {
       return `<article><h2><a href="${SITE_URL}/guide/${escapeHtml(a.id)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.summary)}</p>${a.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}${sources}</article>`;
     })
     .join("");
-  return `<h1>다이빙 기초·안전 가이드</h1><p>${escapeHtml(notice)}</p>${items}`;
+  return `<h1>다이빙 기초·안전 가이드</h1><p>${escapeHtml(notice)}</p><p><a href="${SITE_URL}/scuba">스쿠버다이빙(스킨스쿠버) 모아 보기</a> · <a href="${SITE_URL}/freediving">프리다이빙 모아 보기</a></p>${items}`;
 }
 
 /** /guide/:id — 글 하나. 큰 제목은 검색어 제목(seo.title)의 앞부분, 아래에 다른 글 링크. */
@@ -60,9 +60,9 @@ export function guideArticleHtml(article, all, notice) {
     : `<p>올블루 편집 (확인일 ${escapeHtml(a.checkedAt)})</p>`;
   const others = all
     .filter((x) => x.id !== a.id)
-    .map((x) => `<li><a href="${SITE_URL}/guide/${escapeHtml(x.id)}">${escapeHtml(x.seo?.title ?? x.title)}</a></li>`)
+    .map((x) => `<li><a href="${SITE_URL}/guide/${escapeHtml(x.id)}">${escapeHtml(x.title)}</a></li>`)
     .join("");
-  return `<article><h1>${escapeHtml(a.seo?.title ?? a.title)}</h1><p>${escapeHtml(a.summary)}</p>${a.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}${sources}<p>${escapeHtml(notice)}</p></article><h2>다른 다이빙 기초 가이드</h2><ul>${others}</ul><p><a href="${SITE_URL}/search">다이빙 투어 찾아보기</a></p>`;
+  return `<article><h1>${escapeHtml(a.title)}</h1><p>${escapeHtml(a.summary)}</p>${a.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}${sources}<p>${escapeHtml(notice)}</p></article><h2>다른 다이빙 기초 가이드</h2><ul>${others}</ul><p><a href="${SITE_URL}/search">다이빙 투어 찾아보기</a></p>`;
 }
 
 export function tourBodyHtml(tour, description) {

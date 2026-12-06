@@ -50,6 +50,14 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/freediving",
+      "destination": "/freediving/index.html"
+    },
+    {
+      "source": "/scuba",
+      "destination": "/scuba/index.html"
+    },
+    {
       "source": "/dive",
       "destination": "/dive/index.html"
     },

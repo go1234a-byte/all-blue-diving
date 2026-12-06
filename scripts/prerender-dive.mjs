@@ -29,6 +29,7 @@ fs.writeFileSync(
   [
     `export * from ${JSON.stringify(path.join(root, "src/lib/divePointSeo.ts"))};`,
     `export * from ${JSON.stringify(path.join(root, "src/lib/diveStaticHtml.ts"))};`,
+    `export * from ${JSON.stringify(path.join(root, "src/lib/activityHub.ts"))};`,
     `export { DIVE_CSS } from ${JSON.stringify(path.join(root, "src/content/divePageStyles.ts"))};`,
   ].join("\n"),
 );
@@ -69,13 +70,18 @@ for (const p of points) {
   );
 }
 
+// 큰 검색어 모음 페이지(/freediving, /scuba) — src/lib/activityHub.ts
+for (const hub of Object.values(m.ACTIVITY_HUBS)) {
+  write(hub.id, render({ meta: { title: hub.title, description: hub.description, path: hub.path }, jsonLd: null, body: m.hubStaticHtml(hub), indexable: true }));
+}
+
 // 없는 포인트(/dive/없는-id)는 vercel.json rewrite 대상 파일이 없어 Vercel이 404.html을
 // 404 상태코드로 내준다 — 그게 앱 화면이면 "페이지를 찾을 수 없습니다"가 정상적으로 뜬다.
 fs.writeFileSync(path.join(dist, "404.html"), template);
 
 fs.writeFileSync(
   path.join(dist, "dive", "manifest.json"),
-  JSON.stringify({ indexable: m.DIVE_GUIDE_INDEXABLE, paths: ["/dive", ...points.filter((p) => m.isDivePointIndexable(p)).map((p) => m.divePointPath(p.id))] }),
+  JSON.stringify({ indexable: m.DIVE_GUIDE_INDEXABLE, paths: ["/dive", ...Object.values(m.ACTIVITY_HUBS).map((h) => h.path), ...points.filter((p) => m.isDivePointIndexable(p)).map((p) => m.divePointPath(p.id))] }),
 );
 
 console.log(

@@ -135,13 +135,11 @@ export function divePointPath(id: string): string {
 // "보홀 다이빙"(380)보다 "보홀 스쿠버다이빙"(650)·"보홀 프리다이빙"(680)이 많고, 스킨스쿠버·체험다이빙도
 // 지역명과 붙어 검색된다. "포인트·시즌·수온"은 검색량이 거의 없다. 리브어보드로 가는 곳은
 // "시밀란 리브어보드"(500)처럼 리브어보드가 앞선다.
-/** 본문엔 리브어보드 말이 없지만 검색은 리브어보드로 많이 하는 곳. */
-const LIVEABOARD_EXTRA = new Set(["similan", "maldives", "komodo"]);
+/** 리브어보드로 가는 곳 — 본문 글자 검색 대신 id 로 정한다(문구가 바뀌어도 흔들리지 않게). */
+const LIVEABOARD_IDS = new Set(["galapagos", "tubbataha", "redsea", "cocos", "rajaampat", "socorro", "sudan", "gbr", "similan", "maldives", "komodo"]);
 
 export function isLiveaboardPoint(point: DivePoint): boolean {
-  if (LIVEABOARD_EXTRA.has(point.id)) return true;
-  const text = [point.level, point.oneLiner, point.detail, point.access ?? ""].join(" ");
-  return /리브어보드(?!가 아니)/.test(text);
+  return LIVEABOARD_IDS.has(point.id);
 }
 
 /** 지역명 뒤에 붙일 검색어 — 특수 다이빙(동굴·아이스 등)은 "다이빙"만, 리브어보드 지역은 리브어보드 먼저. */
@@ -151,16 +149,21 @@ export function diverTerms(point: DivePoint): string[] {
   return ["스쿠버다이빙", "프리다이빙"];
 }
 
+/** "홍천강 아이스다이빙" + ["다이빙"] → 그대로 (다이빙 두 번 방지). */
+function withTerms(name: string, terms: string[]): string {
+  return terms.length === 1 && terms[0] === "다이빙" && name.endsWith("다이빙") ? name : `${name} ${terms.join("·")}`;
+}
+
 export function divePointMeta(point: DivePoint) {
   const months = formatMonthRanges(recommendedMonths(point.id));
   // "시밀란 제도" → "시밀란": 실제 검색어("시밀란 리브어보드")에 붙여 쓴다.
   const short = divePointShortName(point).replace(/\s+제도$/, "");
   const place = point.region.replace(/\s*·\s*/g, " ");
   const terms = diverTerms(point);
-  const title = `${short} ${terms.join("·")} — 포인트·시즌${point.verified ? "·수온" : ""}, ${place}${months ? ` (추천 ${months})` : ""}`;
+  const title = `${withTerms(short, terms)} — 포인트·시즌${point.verified ? "·수온" : ""}, ${place}${months ? ` (추천 ${months})` : ""}`;
   const life = point.life.slice(0, 3).join("·");
   const extra = point.special ? "" : isLiveaboardPoint(point) ? " 리브어보드·데이트립 정보" : "·스킨스쿠버·체험다이빙";
-  const description = `${short} ${terms.join("·")}${extra} 정리. ${point.oneLiner} ${life ? `${life} 등을 만날 수 있는 ` : ""}${point.region}의 시즌·${point.verified ? "수온·" : ""}대표 포인트·추천 레벨을 정리했습니다.`
+  const description = `${withTerms(short, terms)}${extra} 정리. ${point.oneLiner} ${life ? `${life} 등을 만날 수 있는 ` : ""}${point.region}의 시즌·${point.verified ? "수온·" : ""}대표 포인트·추천 레벨을 정리했습니다.`
     .replace(/\s+/g, " ")
     .trim();
   return {
@@ -173,14 +176,15 @@ export function divePointMeta(point: DivePoint) {
 
 /** 페이지 큰 제목 — "필리핀 · 보홀 (팡라오) 스쿠버다이빙·프리다이빙". */
 export function divePointHeading(point: DivePoint): string {
-  return `${point.region} ${diverTerms(point).join("·")}`;
+  return withTerms(point.region, diverTerms(point));
 }
 
 /** "필리핀 · 모알보알 (세부)" → "모알보알", "몰디브 (센트럴 아톨)" → "몰디브", "갈라파고스, 에콰도르" → "갈라파고스". */
 export function divePointShortName(point: DivePoint): string {
-  const parts = point.region.split(/\s*·\s*/);
+  // 괄호 안의 "·"(예: "이집트 홍해 (북부 · 데이트립)")를 나라 구분자로 읽지 않게 괄호부터 뗀다.
+  const parts = point.region.replace(/\s*\(.*$/, "").split(/\s*·\s*/);
   const name = parts.length > 1 ? parts[1] : parts[0];
-  return name.replace(/\s*\(.*$/, "").split(",")[0].trim();
+  return name.split(",")[0].trim();
 }
 
 export const DIVE_INDEX_META = {
