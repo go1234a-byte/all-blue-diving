@@ -46,6 +46,7 @@ export function InstructorApplicationForm({ onSuccess }: InstructorApplicationFo
   const [step, setStep] = useState(1);
 
   const [name, setName] = useState(profile?.name ?? "");
+  const [nickname, setNickname] = useState("");
   const [phone, setPhone] = useState(profile?.phone ?? "");
   const [gender, setGender] = useState<Gender>(profile?.gender === "female" ? "female" : "male");
   const [bio, setBio] = useState("");
@@ -175,6 +176,7 @@ export function InstructorApplicationForm({ onSuccess }: InstructorApplicationFo
 
       await submitInstructorApplication({
         name,
+        nickname,
         phone,
         gender,
         bio,
@@ -217,6 +219,19 @@ export function InstructorApplicationForm({ onSuccess }: InstructorApplicationFo
           <div className="space-y-1.5">
             <Label htmlFor="ins-name">이름</Label>
             <Input id="ins-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="홍길동" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="ins-nickname">닉네임 (선택)</Label>
+            <Input
+              id="ins-nickname"
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value.slice(0, 20))}
+              placeholder="예: ALEX"
+              maxLength={20}
+            />
+            <p className="text-xs text-muted-foreground">
+              손님에게 「{nickname.trim() ? `${nickname.trim()} ` : ""}{name.trim() || "이름"} 강사」로 보여요.
+            </p>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="ins-phone">휴대폰 번호</Label>

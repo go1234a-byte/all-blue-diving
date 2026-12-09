@@ -435,7 +435,7 @@ export function InstructorProfileEditCard({ instructor, profile }: InstructorPro
             <Input value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label>영어 이름·별명 (선택)</Label>
+            <Label>닉네임 (선택)</Label>
             <Input
               value={nickname}
               onChange={(e) => setNickname(e.target.value.slice(0, 20))}

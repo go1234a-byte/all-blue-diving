@@ -705,6 +705,8 @@ interface NewCenterInput {
 
 interface NewInstructorSignupInput {
   name: string;
+  /** 이름 앞에 붙는 닉네임 (예: ALEX). 선택. */
+  nickname?: string;
   phone: string;
   gender: Profile["gender"];
   licenseFileNames: string[];
@@ -2635,6 +2637,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       profileId,
       createdAt: now,
       name: input.name,
+      nickname: input.nickname?.trim() || undefined,
       licenseFileNames: input.licenseFileNames,
       licenseFilePaths: input.licenseFilePaths,
       insuranceFilePaths: input.insuranceFilePaths,
@@ -2656,6 +2659,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
     const applicationRow = {
       name: input.name,
+      nickname: input.nickname?.trim() || null,
       license_file_names: input.licenseFileNames,
       license_file_paths: input.licenseFilePaths,
       insurance_file_names: input.insuranceFileNames ?? [],
