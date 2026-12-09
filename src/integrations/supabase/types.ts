@@ -562,6 +562,7 @@ export type Database = {
           insurance_file_names: string[] | null
           insurance_file_paths: string[] | null
           name: string
+          nickname: string | null
           penalty_count: number
           penalty_reason: string | null
           pledge_signed: boolean
@@ -608,6 +609,7 @@ export type Database = {
           insurance_file_names?: string[] | null
           insurance_file_paths?: string[] | null
           name: string
+          nickname?: string | null
           penalty_count?: number
           penalty_reason?: string | null
           pledge_signed?: boolean
@@ -654,6 +656,7 @@ export type Database = {
           insurance_file_names?: string[] | null
           insurance_file_paths?: string[] | null
           name?: string
+          nickname?: string | null
           penalty_count?: number
           penalty_reason?: string | null
           pledge_signed?: boolean

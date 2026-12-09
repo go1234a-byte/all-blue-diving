@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { instructorDisplayName } from "@/lib/instructorName";
 import { CalendarCheck, ChevronRight, FileCheck2, FileText, Pencil } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -75,7 +76,7 @@ export function InstructorMyPageView() {
             </Avatar>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <p className="text-sm font-semibold text-foreground">{instructor.name} 강사</p>
+                <p className="text-sm font-semibold text-foreground">{instructorDisplayName(instructor)} 강사</p>
                 {instructor.agency && (
                   <Badge variant="outline" className="px-1.5 py-0 text-[10px]">
                     {instructor.agency}

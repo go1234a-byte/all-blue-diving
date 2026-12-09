@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Bookmark, Star } from "lucide-react";
+import { instructorDisplayName } from "@/lib/instructorName";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -29,7 +30,7 @@ function BookmarkedInstructorCard({ instructorId }: { instructorId: string }) {
           </Avatar>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="truncate text-sm font-semibold text-foreground">{instructor.name} 강사</span>
+              <span className="truncate text-sm font-semibold text-foreground">{instructorDisplayName(instructor)} 강사</span>
               {instructor.agency && (
                 <Badge variant="outline" className="shrink-0 px-1.5 py-0 text-[9px]">
                   {instructor.agency}

@@ -104,6 +104,7 @@ function mapInstructorRow(row: {
   profile_id: string | null;
   created_at: string;
   name: string;
+  nickname?: string | null;
   avatar_url: string | null;
   agency: string | null;
   level?: string | null;
@@ -147,6 +148,7 @@ function mapInstructorRow(row: {
     profileId: row.profile_id ?? "",
     createdAt: row.created_at,
     name: row.name,
+    nickname: row.nickname?.trim() || undefined,
     avatarUrl: row.avatar_url ?? undefined,
     agency: row.agency ?? undefined,
     level: row.level ?? undefined,
@@ -877,6 +879,7 @@ interface AppDataContextValue {
     instructorId: string,
     updates: {
       name?: string;
+      nickname?: string;
       phone?: string;
       agency?: string;
       level?: string;
@@ -2880,6 +2883,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     instructorId: string,
     updates: {
       name?: string;
+      nickname?: string;
       phone?: string;
       agency?: string;
       level?: string;
@@ -2914,6 +2918,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       .from("instructors")
       .update({
         ...(updates.name !== undefined ? { name: updates.name } : {}),
+        ...(updates.nickname !== undefined ? { nickname: updates.nickname || null } : {}),
         ...(updates.agency !== undefined ? { agency: updates.agency } : {}),
         ...(updates.level !== undefined ? { level: updates.level } : {}),
         ...(updates.totalLogs !== undefined ? { total_logs: updates.totalLogs } : {}),
@@ -2954,6 +2959,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
           ? {
               ...i,
               ...(updates.name !== undefined ? { name: updates.name } : {}),
+              ...(updates.nickname !== undefined ? { nickname: updates.nickname || undefined } : {}),
               ...(updates.agency !== undefined ? { agency: updates.agency } : {}),
               ...(updates.level !== undefined ? { level: updates.level } : {}),
               ...(updates.totalLogs !== undefined ? { totalLogs: updates.totalLogs } : {}),

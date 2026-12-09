@@ -1,5 +1,6 @@
 import { usePageMeta, toDescription } from "@/hooks/usePageMeta";
 import { useMemo, useState } from "react";
+import { instructorDisplayName } from "@/lib/instructorName";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   AlertTriangle,
@@ -152,10 +153,10 @@ const InstructorPublicProfile = () => {
   usePageMeta(
     instructor
       ? {
-          title: `${instructor.name} 강사 프로필`,
+          title: `${instructorDisplayName(instructor)} 강사 프로필`,
           description:
             toDescription(instructor.bio) ??
-            `${[instructor.agency, instructor.level].filter(Boolean).join(" ")} ${instructor.name} 강사의 다이빙 투어와 후기를 ALL BLUE에서 확인해보세요.`.trim(),
+            `${[instructor.agency, instructor.level].filter(Boolean).join(" ")} ${instructorDisplayName(instructor)} 강사의 다이빙 투어와 후기를 ALL BLUE에서 확인해보세요.`.trim(),
           path: `/instructor/${instructor.id}/profile`,
           image: instructor.avatarUrl,
           // 인증되지 않은 강사 프로필은 사이트맵에서도 빠져 있다 — 색인도 막는다.
@@ -420,7 +421,7 @@ const InstructorPublicProfile = () => {
               </Avatar>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <p className="text-base font-semibold text-foreground">{instructor.name} 강사</p>
+                  <p className="text-base font-semibold text-foreground">{instructorDisplayName(instructor)} 강사</p>
                   {instructor.agency && (
                     <Badge variant="outline" className="px-1.5 py-0 text-[10px]">
                       {instructor.agency}

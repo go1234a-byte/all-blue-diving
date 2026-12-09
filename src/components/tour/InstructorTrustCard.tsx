@@ -1,5 +1,6 @@
 import { Bookmark, ChevronRight, Star } from "lucide-react";
 import { Link } from "react-router-dom";
+import { instructorDisplayName } from "@/lib/instructorName";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -58,7 +59,7 @@ export function InstructorTrustCard({ instructor }: InstructorTrustCardProps) {
           </Avatar>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
-              <p className="text-sm font-semibold text-foreground">{instructor.name} 강사</p>
+              <p className="text-sm font-semibold text-foreground">{instructorDisplayName(instructor)} 강사</p>
               {instructor.agency && (
                 <Badge variant="outline" className="px-1.5 py-0 text-[10px]">
                   {instructor.agency}

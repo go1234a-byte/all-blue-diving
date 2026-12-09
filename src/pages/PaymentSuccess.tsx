@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { instructorDisplayName } from "@/lib/instructorName";
 import { AlertTriangle, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -150,7 +151,7 @@ const PaymentSuccess = () => {
             <p className="w-full whitespace-normal break-keep px-2 text-center text-sm tracking-tight text-foreground sm:text-base">
               투어 일정을 캘린더에 저장하세요
             </p>
-            <CalendarSyncButtons event={buildTourCalendarEvent(tour, instructor.name, invoice)} />
+            <CalendarSyncButtons event={buildTourCalendarEvent(tour, instructorDisplayName(instructor), invoice)} />
           </div>
         )}
 

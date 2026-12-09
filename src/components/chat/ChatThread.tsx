@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Ban, Send, ShieldAlert } from "lucide-react";
+import { instructorDisplayName } from "@/lib/instructorName";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -28,7 +29,7 @@ interface ChatThreadProps {
 }
 
 export function ChatThread({ tourId, tour }: ChatThreadProps) {
-  const { chatMessages, addChatMessage, bookings, getTourSettlement, getSettlementConfirmations, addSupportTicket } =
+  const { chatMessages, addChatMessage, bookings, instructors, getTourSettlement, getSettlementConfirmations, addSupportTicket } =
     useAppData();
   const { role, profile, currentInstructorId } = useRole();
   const { toast } = useToast();
@@ -86,7 +87,10 @@ export function ChatThread({ tourId, tour }: ChatThreadProps) {
   // 강사 계정이어도 다른 강사의 투어에 예약해 들어온 방에서는 참가자다.
   const isTourInstructor = role === "instructor" && !!currentInstructorId && tour?.instructorId === currentInstructorId;
   const currentSenderRole = isTourInstructor ? "instructor" : role === "admin" ? "admin" : "diver";
-  const currentSenderName = profile?.name ?? (role === "admin" ? "관리자" : "게스트 다이버");
+  const myInstructor = isTourInstructor ? instructors.find((i) => i.id === currentInstructorId) : undefined;
+  const currentSenderName = myInstructor
+    ? instructorDisplayName(myInstructor)
+    : profile?.name ?? (role === "admin" ? "관리자" : "게스트 다이버");
 
   const handleBlock = async () => {
     if (!blockTarget) return;

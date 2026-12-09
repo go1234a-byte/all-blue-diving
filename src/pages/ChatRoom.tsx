@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import { instructorDisplayName } from "@/lib/instructorName";
 import { ArrowLeft, Coins, Flag, MessageCircleOff, Users } from "lucide-react";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -46,7 +47,7 @@ function ChatHeaderSummary({
         </Avatar>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <p className="line-clamp-1 text-sm font-semibold text-foreground">{instructor?.name ?? "강사"} 강사</p>
+            <p className="line-clamp-1 text-sm font-semibold text-foreground">{instructor ? instructorDisplayName(instructor) : "강사"} 강사</p>
             {instructor?.verified && <VerifiedBadge size="sm" />}
           </div>
           <p className="text-xs text-muted-foreground">담당 강사 · 프로필 보기</p>
@@ -209,7 +210,7 @@ const ChatRoom = () => {
               <ChatParticipantList
                 bookings={participantDisplayBookings}
                 instructorId={tour.instructorId}
-                instructorName={instructor?.name}
+                instructorName={instructor ? instructorDisplayName(instructor) : undefined}
                 isInstructor={isInstructor}
                 isAdmin={role === "admin"}
                 tour={tour}
@@ -289,7 +290,7 @@ const ChatRoom = () => {
             <ChatParticipantList
               bookings={participantDisplayBookings}
               instructorId={tour.instructorId}
-              instructorName={instructor?.name}
+              instructorName={instructor ? instructorDisplayName(instructor) : undefined}
               isInstructor={isInstructor}
               isAdmin={role === "admin"}
               tour={tour}

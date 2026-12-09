@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { instructorDisplayName } from "@/lib/instructorName";
 import { Bookmark, MessageCircle, Share2, Star, Users } from "lucide-react";
 import type { Tour } from "@/types";
 import { Card, CardContent } from "@/components/ui/card";
@@ -82,7 +83,7 @@ export function TourCard({ tour }: TourCardProps) {
         type: "inquiry",
         title: `[투어 문의] ${tour.title}`,
         content:
-          `담당 강사: ${instructor?.name ?? "미배정"} 강사\n` +
+          `담당 강사: ${instructor ? instructorDisplayName(instructor) : "미배정"} 강사\n` +
           `투어: ${tour.title} (${tour.country} · ${tour.site})\n\n` +
           inquiryMessage.trim(),
         attachmentNames: [],
@@ -232,7 +233,7 @@ export function TourCard({ tour }: TourCardProps) {
                   </Avatar>
                   <div className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold text-foreground">
-                      {instructor.name} 강사
+                      {instructorDisplayName(instructor)} 강사
                     </span>
                     {(instructor.agency || instructor.verified) && (
                       <div className="mt-0.5 flex flex-wrap items-center gap-1">
@@ -309,7 +310,7 @@ export function TourCard({ tour }: TourCardProps) {
         <Dialog open={inquiryOpen} onOpenChange={setInquiryOpen}>
           <DialogContent className="sm:max-w-sm">
             <DialogHeader>
-              <DialogTitle>{instructor.name} 강사에게 문의하기</DialogTitle>
+              <DialogTitle>{instructorDisplayName(instructor)} 강사에게 문의하기</DialogTitle>
               <DialogDescription>
                 모집이 마감된 투어예요. 대기 등록이나 다음 일정 등 궁금한 점을 남기면 담당자 확인 후 강사에게
                 전달해드려요.

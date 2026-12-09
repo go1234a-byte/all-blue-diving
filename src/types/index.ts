@@ -54,6 +54,8 @@ export interface InstructorProfile {
   profileId: string;
   createdAt: string; // 가입(인증 신청) 시각 - 관리자 강사관리 기간 필터/최신순 정렬에 사용
   name: string;
+  /** 이름 앞에 붙는 영어 이름·별명 (예: ALEX). 선택. */
+  nickname?: string;
   avatarUrl?: string;
   agency?: string; // 다이빙협회 소속 (예: PADI, SSI, CMAS 등)
   level?: string; // 자격 레벨 (예: Divemaster, OWSI, MSDT, Course Director 등)

@@ -79,6 +79,7 @@ export function InstructorProfileEditCard({ instructor, profile }: InstructorPro
   const [saving, setSaving] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [name, setName] = useState(instructor.name);
+  const [nickname, setNickname] = useState(instructor.nickname ?? "");
   const [phone, setPhone] = useState(profile?.phone ?? "");
   const [agency, setAgency] = useState(instructor.agency ?? "");
   const [level, setLevel] = useState(instructor.level ?? "");
@@ -154,6 +155,7 @@ export function InstructorProfileEditCard({ instructor, profile }: InstructorPro
 
   const resetForm = () => {
     setName(instructor.name);
+    setNickname(instructor.nickname ?? "");
     setPhone(profile?.phone ?? "");
     setAgency(instructor.agency ?? "");
     setLevel(instructor.level ?? "");
@@ -202,6 +204,7 @@ export function InstructorProfileEditCard({ instructor, profile }: InstructorPro
     try {
       await updateInstructorProfile(instructor.id, {
         name: name.trim(),
+        nickname: nickname.trim(),
         phone: phone.trim(),
         agency: agency.trim(),
         level: level.trim(),
@@ -430,6 +433,18 @@ export function InstructorProfileEditCard({ instructor, profile }: InstructorPro
           <div className="space-y-1.5">
             <Label>이름</Label>
             <Input value={name} onChange={(e) => setName(e.target.value)} />
+          </div>
+          <div className="space-y-1.5">
+            <Label>영어 이름·별명 (선택)</Label>
+            <Input
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value.slice(0, 20))}
+              placeholder="예: ALEX"
+              maxLength={20}
+            />
+            <p className="text-xs text-muted-foreground">
+              손님에게 「{nickname.trim() ? `${nickname.trim()} ` : ""}{name.trim() || "이름"} 강사」로 보여요.
+            </p>
           </div>
           <div className="space-y-1.5">
             <Label>연락처</Label>
