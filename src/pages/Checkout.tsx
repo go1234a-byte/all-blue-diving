@@ -54,7 +54,11 @@ const Checkout = () => {
     useAppData();
   const { profile, user, currentDiverId, currentInstructorId, isLoggedIn, authLoading } = useRole();
   // 심사용 데모 계정만 테스트 결제로 예약 흐름을 끝까지 볼 수 있다. DB 트리거도 같은 기준이다.
-  const paymentsBlocked = PAYMENTS_BLOCKED && user?.email?.toLowerCase() !== APP_REVIEW_EMAIL;
+  // 토스페이먼츠 심사 담당자용 계정 — 계약 전 테스트 키 상태에서도 결제창을 끝까지 열어 볼 수 있게 한다.
+  const TOSS_REVIEW_EMAIL = "go1234a+tossreview@gmail.com";
+  const reviewerEmail = user?.email?.toLowerCase();
+  const paymentsBlocked =
+    PAYMENTS_BLOCKED && reviewerEmail !== APP_REVIEW_EMAIL && reviewerEmail !== TOSS_REVIEW_EMAIL;
   const isLockedSample = useSampleLock();
 
   const tour = tourId ? getTourById(tourId) : undefined;
