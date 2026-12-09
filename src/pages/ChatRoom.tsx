@@ -71,7 +71,7 @@ const ChatRoom = () => {
   // 하단 "채팅" 탭에서 들어온 경우(?view=chat)에는 그룹채팅만 보여주고,
   // 대시보드/일정/참가자/더보기 탭은 "내 예약"에서 투어카드를 눌러 들어왔을 때만 노출한다.
   const chatOnly = searchParams.get("view") === "chat";
-  const { tours, bookings, getInstructorById, toursLoading, getConfirmedParticipantCount, fetchMaskedTourParticipants } =
+  const { tours, bookings, bookingsLoading, getInstructorById, toursLoading, getConfirmedParticipantCount, fetchMaskedTourParticipants } =
     useAppData();
   const { role, currentInstructorId, currentDiverId, profile, authLoading } = useRole();
   const tour = tours.find((t) => t.id === tourId);
@@ -147,6 +147,27 @@ const ChatRoom = () => {
     return (
       <div className="flex min-h-full flex-col items-center justify-center gap-3 bg-gradient-surface p-6 text-center">
         <p className="text-sm text-muted-foreground">인증 정보를 확인하는 중...</p>
+      </div>
+    );
+  }
+
+  // 예약자·담당 강사·관리자만 들어올 수 있다. (메시지·참가자 데이터는 서버에서도 같은 기준으로 막는다.)
+  if (!isInstructor && !myBooking) {
+    if (bookingsLoading) {
+      return (
+        <div className="flex min-h-full flex-col items-center justify-center gap-3 bg-gradient-surface p-6 text-center">
+          <p className="text-sm text-muted-foreground">불러오는 중...</p>
+        </div>
+      );
+    }
+    return (
+      <div className="flex min-h-full flex-col items-center justify-center gap-3 bg-gradient-surface p-6 text-center">
+        <MessageCircleOff className="h-8 w-8 text-muted-foreground" />
+        <p className="text-sm text-muted-foreground">이 투어를 예약한 분만 채팅방에 들어올 수 있어요.</p>
+        <Link to={`/tour/${tour.id}`} className="text-sm font-medium text-primary underline underline-offset-4">
+          투어 보러 가기
+        </Link>
+        <BottomNav />
       </div>
     );
   }

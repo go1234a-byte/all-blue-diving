@@ -14,7 +14,7 @@ export interface CalendarEventData {
  * 전액 결제 완료 상태(현장 잔금 0원)가 그대로 반영된다.
  */
 export function buildTourCalendarEvent(tour: Tour, instructorName: string, invoice?: Invoice): CalendarEventData {
-  const title = `[ALL BLUE] 담당 강사 ${instructorName}과 함께하는 다이빙 투어`;
+  const title = `[ALL BLUE] ${instructorName} 강사님과 함께하는 다이빙 투어`;
 
   const descriptionLines = [
     `투어명: ${tour.title}`,
