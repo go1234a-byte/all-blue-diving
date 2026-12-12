@@ -25,6 +25,8 @@ import GuidePage from "./pages/GuidePage";
 import ActivityHubPage from "./pages/ActivityHubPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import DiveComputerPrivacyPage from "./pages/DiveComputerPrivacyPage";
+import ThatLightPrivacyPage from "./pages/ThatLightPrivacyPage";
+import ThatLightTermsPage from "./pages/ThatLightTermsPage";
 import RefundPolicyPage from "./pages/RefundPolicyPage";
 import InstructorArbitrationRoom from "./pages/InstructorArbitrationRoom";
 import AdminArbitrationRoom from "./pages/AdminArbitrationRoom";
@@ -172,6 +174,8 @@ export const routers = [
       { path: "guide/:id", name: "guide-article", element: <GuidePage /> },
       { path: "privacy", name: "privacy", element: <PrivacyPage /> },
       { path: "divecomputer-privacy", name: "divecomputer-privacy", element: <DiveComputerPrivacyPage /> },
+      { path: "thatlight-privacy", name: "thatlight-privacy", element: <ThatLightPrivacyPage /> },
+      { path: "thatlight-terms", name: "thatlight-terms", element: <ThatLightTermsPage /> },
       { path: "refund-policy", name: "refund-policy", element: <RefundPolicyPage /> },
       /* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */
       { path: "*", name: "404", element: <NotFound /> },
