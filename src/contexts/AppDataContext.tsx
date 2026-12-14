@@ -42,6 +42,7 @@ import { computeRefundRate, computeRefundAmount } from "@/lib/refund";
 import { shouldEvaluateAutoClose, MIN_PARTICIPANTS_AUTO_CANCEL_REASON, ADMIN_FORCED_CLOSURE_REASON } from "@/lib/tourAutoClose";
 import { sendPushToProfile } from "@/lib/push";
 import { isSampleContent } from "@/lib/sampleContent";
+import { APP_REVIEW_EMAIL } from "@/hooks/useSampleLock";
 import { sendEmailToProfile } from "@/lib/email";
 import { maskName } from "@/lib/masking";
 import { supabase } from "@/integrations/supabase/client";
@@ -988,7 +989,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   // SELECT 권한이 있다(비로그인 anon은 401). 아래 부트스트랩 조회들이 로그인 여부와
   // 무관하게 즉시 실행되고 있어서, 비회원이 홈 화면만 열어도 매번 이 3개 뷰에 대해
   // 실패하는 요청이 나갔다(Supabase 로그에서 확인). 로그인 이후에 실행되도록 게이팅한다.
-  const { isLoggedIn, authLoading, profile } = useRole();
+  const { isLoggedIn, authLoading, profile, role, user } = useRole();
   const [tours, setTours] = useState<Tour[]>([]);
   const [toursLoading, setToursLoading] = useState(true);
   const [instructors, setInstructors] = useState<InstructorProfile[]>([]);
@@ -4306,9 +4307,14 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setNotices((prev) => prev.filter((n) => n.id !== noticeId));
   };
 
+  // 시연용 샘플 투어("(샘플" 제목)는 공개 목록에서 뺀다 — 토스 심사(12-14)에서 샘플을 눌러 "모집 마감"만 보고 연동 확인을 못 했다.
+  // 관리자와 앱 심사 계정에는 그대로 보인다. getTourById 는 전체 목록을 써서 샘플 주소로 직접 들어오면 상세는 열린다.
+  const showSamples = role === "admin" || user?.email?.toLowerCase() === APP_REVIEW_EMAIL;
+  const listedTours = useMemo(() => (showSamples ? tours : tours.filter((t) => !isSampleContent(t.title))), [tours, showSamples]);
+
   const value = useMemo<AppDataContextValue>(
     () => ({
-      tours,
+      tours: listedTours,
       toursLoading,
       instructors,
       instructorsLoading,
@@ -4423,7 +4429,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       getCenterById,
     }),
     [
-      tours,
+      listedTours,
       toursLoading,
       instructors,
       instructorsLoading,
