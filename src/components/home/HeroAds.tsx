@@ -42,9 +42,9 @@ export function HeroAds({ ads = HOME_ADS, children }: { ads?: HomeAd[]; children
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <div className="hb-bars" role="group" aria-label="광고 선택">
+        <div className="hb-bars" role="group" aria-label="슬라이드 선택">
           {ads.map((a, k) => (
-            <button key={a.id} type="button" className={`hb-bar${k < i ? " done" : ""}${k === i ? " cur" : ""}`} aria-label={`${k + 1}번째 광고 보기`} aria-current={k === i} onClick={() => go(k)}>
+            <button key={a.id} type="button" className={`hb-bar${k < i ? " done" : ""}${k === i ? " cur" : ""}`} aria-label={`${k + 1}번째 슬라이드 보기`} aria-current={k === i} onClick={() => go(k)}>
               <i style={k === i && animate ? { animationDuration: `${INTERVAL_MS}ms` } : undefined} key={k === i ? `c${i}` : `n${k}`} />
             </button>
           ))}
@@ -66,9 +66,9 @@ export function HeroAds({ ads = HOME_ADS, children }: { ads?: HomeAd[]; children
         }}
       >
         <h1 className="hb-sr">ALL BLUE — 검증된 강사와 떠나는 다이빙 투어</h1>
-        <aside className="hb-ad" aria-label="광고" aria-roledescription="광고 슬라이드">
+        <aside className="hb-ad" aria-label="소개" aria-roledescription="슬라이드">
           <p className="hb-meta">
-            <span className="hb-tag">광고{ad.sample ? " · 예시" : ""}</span>
+            {ad.ad && <span className="hb-tag">광고</span>}
             <span>{ad.category}</span>
           </p>
           <p className="hb-h">{ad.headline}</p>
@@ -80,8 +80,8 @@ export function HeroAds({ ads = HOME_ADS, children }: { ads?: HomeAd[]; children
 
       {ads.length > 1 && (
         <>
-          <button type="button" className="hb-arrow prev" aria-label="이전 광고" onClick={() => go(i - 1)}><ChevronLeft aria-hidden="true" /></button>
-          <button type="button" className="hb-arrow next" aria-label="다음 광고" onClick={() => go(i + 1)}><ChevronRight aria-hidden="true" /></button>
+          <button type="button" className="hb-arrow prev" aria-label="이전 슬라이드" onClick={() => go(i - 1)}><ChevronLeft aria-hidden="true" /></button>
+          <button type="button" className="hb-arrow next" aria-label="다음 슬라이드" onClick={() => go(i + 1)}><ChevronRight aria-hidden="true" /></button>
         </>
       )}
     </>
