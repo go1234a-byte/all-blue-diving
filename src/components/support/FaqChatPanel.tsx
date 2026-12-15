@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/accordion";
 import { SUPPORT_FAQ_CATEGORIES } from "@/types";
 import { cn } from "@/lib/utils";
+import { CHAT_ENABLED } from "@/lib/features";
 
 interface DisplayMessage {
   id: string;
@@ -99,7 +100,7 @@ const FAQ_CATEGORY_ITEMS: Record<(typeof SUPPORT_FAQ_CATEGORIES)[number], { q: s
     },
     {
       q: "강사에게 문제가 있을 경우 어떻게 신고하나요?",
-      a: "투어 상세 페이지 또는 채팅방 내 신고 기능을 통해 신고하실 수 있으며, 접수된 신고는 운영팀이 확인 후 조치합니다.",
+      a: "투어 상세 페이지 또는 투어 대시보드의 신고 기능을 통해 신고하실 수 있으며, 접수된 신고는 운영팀이 확인 후 조치합니다.",
     },
   ],
   기타: [
@@ -168,6 +169,7 @@ export function FaqChatPanel({ onRequestInquiry }: FaqChatPanelProps) {
         </Accordion>
       </div>
 
+      {CHAT_ENABLED && (
       <div ref={scrollRef} className="max-h-[360px] flex-1 space-y-3 overflow-y-auto rounded-xl border border-border bg-card/60 px-3 py-4">
         {messages.map((msg) => {
           const mine = msg.role === "user";
@@ -191,7 +193,10 @@ export function FaqChatPanel({ onRequestInquiry }: FaqChatPanelProps) {
         })}
       </div>
 
+      )}
+
       <div className="space-y-3 pt-3">
+        {CHAT_ENABLED && (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {FAQ_CHIPS.map((chip) => (
             <button
@@ -204,6 +209,7 @@ export function FaqChatPanel({ onRequestInquiry }: FaqChatPanelProps) {
             </button>
           ))}
         </div>
+        )}
         <div className="space-y-1.5">
           <Button
             variant="destructive"

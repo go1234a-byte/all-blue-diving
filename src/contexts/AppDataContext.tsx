@@ -47,6 +47,7 @@ import { sendEmailToProfile } from "@/lib/email";
 import { maskName } from "@/lib/masking";
 import { supabase } from "@/integrations/supabase/client";
 import { useRole } from "@/contexts/RoleContext";
+import { CHAT_ENABLED } from "@/lib/features";
 
 const BOOKMARK_STORAGE_KEY = "allblue-bookmarked-tours";
 const INSTRUCTOR_BOOKMARK_STORAGE_KEY = "allblue-bookmarked-instructors";
@@ -305,7 +306,10 @@ function mapTourRow(row: any): Tour {
     underMinDecisionPending: row.under_min_decision_pending ?? false,
     status: row.status,
     description: row.description ?? "",
-    inclusions: row.inclusions ?? [],
+    // 웹에서는 채팅 기능이 없으므로(토스 심사) 예전에 저장된 "그룹채팅 이용" 포함 항목을 바꿔 보여준다.
+    inclusions: (row.inclusions ?? []).map((item) =>
+      !CHAT_ENABLED && item === "그룹채팅 이용" ? "투어 공지·일정 안내" : item,
+    ),
     exclusions: row.exclusions ?? [],
     prepNotes: row.prep_notes ?? "",
     customOptions: (row.custom_options ?? []) as TourOption[],

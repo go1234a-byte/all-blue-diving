@@ -1,4 +1,5 @@
 import type { CertificationLevel, ScubaCertLevel, FreedivingCertLevel, ViolationType } from "@/types";
+import { CHAT_ENABLED } from "@/lib/features";
 
 export const COUNTRIES_SITES: Record<string, string[]> = {
   "필리핀": ["모알보알", "세부", "아닐라오"],
@@ -55,7 +56,7 @@ export const TOUR_INCLUSIONS = [
   "조식 / 중식 / 석식",
   "보트 이용",
   "인증 강사 가이드",
-  "그룹채팅 이용",
+  CHAT_ENABLED ? "그룹채팅 이용" : "투어 공지·일정 안내",
   "플랫폼 고객지원",
   "공항 픽업 / 샌딩 (해당 투어에 한함)",
 ];

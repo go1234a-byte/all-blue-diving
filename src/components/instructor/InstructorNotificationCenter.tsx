@@ -7,6 +7,7 @@ import { useAppData } from "@/contexts/AppDataContext";
 import { formatKRW } from "@/lib/pricing";
 import { formatDateKR } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { CHAT_ENABLED } from "@/lib/features";
 
 interface InstructorNotificationCenterProps {
   instructorId: string;
@@ -186,7 +187,7 @@ export function InstructorNotificationCenter({ instructorId }: InstructorNotific
                   <div className="flex items-center justify-between pt-1">
                     <span className="text-[10px] text-muted-foreground">{formatDateKR(notification.createdAt)}</span>
                     <div className="flex items-center gap-1.5">
-                      {isPenalty && (
+                      {isPenalty && CHAT_ENABLED && (
                         <Button
                           size="sm"
                           variant="destructive"

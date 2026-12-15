@@ -8,6 +8,7 @@ import { formatDateRangeKR } from "@/lib/dates";
 import { buildTripIcs, daysUntil, shareOrDownloadFile } from "@/lib/tripImage";
 import { handleImageFallback, IMAGE_PLACEHOLDER } from "@/lib/image";
 import { TripShareDialog } from "@/components/tour/TripShareDialog";
+import { CHAT_ENABLED } from "@/lib/features";
 
 /**
  * 홈 상단 "다가오는 다이빙" D-day 카드 (트리플 D-day 위젯에서 착안).
@@ -68,7 +69,7 @@ export function UpcomingTripCard() {
         <div className="grid grid-cols-3 border-t border-[#14324D]/10 text-xs font-semibold text-[#14324D]">
           <Link to={`/chat/${t.id}`} className="flex items-center justify-center gap-1.5 py-3 hover:bg-[#F4FAFB]">
             <MessageCircle className="h-4 w-4 text-[#17A8BD]" />
-            그룹 채팅
+            {CHAT_ENABLED ? "그룹 채팅" : "투어 대시보드"}
           </Link>
           <button
             type="button"

@@ -10,6 +10,7 @@ import { useAppData } from "@/contexts/AppDataContext";
 import { buildTourCalendarEvent } from "@/lib/calendar";
 import { verifyTossPayment } from "@/lib/payment";
 import type { Booking, Invoice } from "@/types";
+import { CHAT_ENABLED } from "@/lib/features";
 
 type Status = "verifying" | "success" | "skeleton" | "error";
 
@@ -158,7 +159,7 @@ const PaymentSuccess = () => {
         {tour && (
           <Button variant="outline" className="w-full gap-2" onClick={() => navigate(`/chat/${tour.id}`)}>
             <MessageCircle className="h-4 w-4" />
-            예약자 전용 그룹채팅방 입장하기
+            {CHAT_ENABLED ? "예약자 전용 그룹채팅방 입장하기" : "투어 대시보드 보기"}
           </Button>
         )}
         <Button className="w-full" onClick={() => navigate("/my-bookings")}>

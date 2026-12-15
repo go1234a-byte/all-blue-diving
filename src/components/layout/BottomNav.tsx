@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useRole } from "@/contexts/RoleContext";
+import { CHAT_ENABLED } from "@/lib/features";
 
 interface NavItem {
   to: string;
@@ -24,7 +25,7 @@ interface NavItem {
 const DIVER_NAV_ITEMS: NavItem[] = [
   { to: "/", label: "홈", icon: Home, end: true },
   { to: "/my-bookings", label: "내 예약", icon: CalendarCheck, end: false },
-  { to: "/chat", label: "채팅", icon: MessageCircle, end: false },
+  ...(CHAT_ENABLED ? [{ to: "/chat", label: "채팅", icon: MessageCircle, end: false }] : []),
   { to: "/favorites", label: "위시리스트", icon: Heart, end: false },
   { to: "/mypage", label: "마이페이지", icon: UserRound, end: false },
 ];
@@ -36,7 +37,7 @@ const DIVER_NAV_ITEMS: NavItem[] = [
 const INSTRUCTOR_NAV_ITEMS: NavItem[] = [
   { to: "/", label: "투어 홈", icon: Home, end: true, state: { instructorBrowsing: true } },
   { to: "/instructor", label: "대시보드", icon: LayoutDashboard, end: true },
-  { to: "/chat", label: "채팅", icon: MessageCircle, end: false },
+  ...(CHAT_ENABLED ? [{ to: "/chat", label: "채팅", icon: MessageCircle, end: false }] : []),
   { to: "/mypage", label: "마이페이지", icon: UserRound, end: false },
 ];
 

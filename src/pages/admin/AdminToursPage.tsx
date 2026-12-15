@@ -41,6 +41,7 @@ import { formatKRW } from "@/lib/pricing";
 import { CERTIFICATION_LABELS } from "@/lib/constants";
 import { handleImageFallback, IMAGE_PLACEHOLDER } from "@/lib/image";
 import type { Booking, Tour } from "@/types";
+import { CHAT_ENABLED } from "@/lib/features";
 
 const ADMIN_STATUS_LABEL: Record<NonNullable<Tour["adminStatus"]>, string> = {
   suspended: "정지됨",
@@ -529,12 +530,14 @@ const AdminToursPage = () => {
                     투어 대시보드 보기
                   </Link>
                 </Button>
-                <Button asChild size="sm" variant="outline" className="gap-1.5 text-xs">
-                  <Link to={`/chat/${detailTour.id}?view=chat`}>
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    채팅방 보기
-                  </Link>
-                </Button>
+                {CHAT_ENABLED && (
+                  <Button asChild size="sm" variant="outline" className="gap-1.5 text-xs">
+                    <Link to={`/chat/${detailTour.id}?view=chat`}>
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      채팅방 보기
+                    </Link>
+                  </Button>
+                )}
               </div>
               <Button asChild size="sm" variant="ghost" className="w-full gap-1.5 text-xs">
                 <Link to={`/tour/${detailTour.id}`} target="_blank" rel="noreferrer">

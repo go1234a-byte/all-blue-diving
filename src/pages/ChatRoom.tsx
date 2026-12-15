@@ -21,6 +21,7 @@ import { useAppData } from "@/contexts/AppDataContext";
 import { useRole } from "@/contexts/RoleContext";
 import { markChatRead } from "@/lib/chatReadState";
 import type { InstructorProfile } from "@/types";
+import { CHAT_ENABLED } from "@/lib/features";
 
 /** 그룹채팅 전용 화면(?view=chat) 상단에 담당 강사 프로필과 참가자 수를 요약해서 보여준다. */
 function ChatHeaderSummary({
@@ -70,7 +71,7 @@ const ChatRoom = () => {
   const [searchParams] = useSearchParams();
   // 하단 "채팅" 탭에서 들어온 경우(?view=chat)에는 그룹채팅만 보여주고,
   // 대시보드/일정/참가자/더보기 탭은 "내 예약"에서 투어카드를 눌러 들어왔을 때만 노출한다.
-  const chatOnly = searchParams.get("view") === "chat";
+  const chatOnly = CHAT_ENABLED && searchParams.get("view") === "chat";
   const { tours, bookings, bookingsLoading, getInstructorById, toursLoading, getConfirmedParticipantCount, fetchMaskedTourParticipants } =
     useAppData();
   const { role, currentInstructorId, currentDiverId, profile, authLoading } = useRole();

@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
@@ -68,6 +69,7 @@ import DiveGuideIndex from "./pages/DiveGuideIndex";
 import DivePointPage from "./pages/DivePointPage";
 import { RequireRole } from "./components/auth/RequireRole";
 import { RootLayout } from "./components/layout/RootLayout";
+import { CHAT_ENABLED } from "@/lib/features";
 
 export const routers = [
   {
@@ -99,7 +101,7 @@ export const routers = [
           { path: "my-bookings", name: "my-bookings", element: <MyBookings /> },
           { path: "me/waitlist", name: "my-waitlist", element: <MyWaitlist /> },
           { path: "waitlist/:id/claim", name: "waitlist-claim", element: <WaitlistClaim /> },
-          { path: "chat", name: "chat", element: <ChatList /> },
+          { path: "chat", name: "chat", element: CHAT_ENABLED ? <ChatList /> : <Navigate to="/my-bookings" replace /> },
           { path: "chat/:tourId", name: "chat-tour", element: <ChatRoom /> },
           { path: "mypage", name: "mypage", element: <MyPage /> },
           { path: "support", name: "support-chat", element: <SupportChat /> },
@@ -121,7 +123,7 @@ export const routers = [
         children: [
           { index: true, name: "instructor-console", element: <InstructorConsole /> },
           { path: "tours/:tourId/edit", name: "instructor-tour-edit", element: <TourEditPage /> },
-          { path: "arbitration", name: "instructor-arbitration", element: <InstructorArbitrationRoom /> },
+          { path: "arbitration", name: "instructor-arbitration", element: CHAT_ENABLED ? <InstructorArbitrationRoom /> : <Navigate to="/instructor" replace /> },
           { path: "notes", name: "instructor-admin-notes", element: <InstructorAdminNotePage /> },
         ],
       },

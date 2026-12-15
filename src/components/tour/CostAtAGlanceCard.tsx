@@ -2,6 +2,7 @@ import { Wallet } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { applyPlatformFee, formatKRW } from "@/lib/pricing";
 import type { Tour } from "@/types";
+import { CHAT_ENABLED } from "@/lib/features";
 
 interface CostAtAGlanceCardProps {
   tour: Pick<Tour, "basePrice" | "customOptions" | "inclusions" | "exclusions">;
@@ -55,7 +56,7 @@ export function CostAtAGlanceCard({ tour }: CostAtAGlanceCardProps) {
           </div>
         )}
         <p className="text-[11px] text-muted-foreground">
-          여기 없는 추가 요금(1인 참가, 장비 분실 등)이 있는지는 예약 전에 강사에게 채팅으로 확인하세요.
+          여기 없는 추가 요금(1인 참가, 장비 분실 등)이 있는지는 {CHAT_ENABLED ? "예약 전에 강사에게 채팅으로 확인하세요." : "예약 전에 고객센터 1:1 문의로 확인하세요."}
         </p>
       </CardContent>
     </Card>

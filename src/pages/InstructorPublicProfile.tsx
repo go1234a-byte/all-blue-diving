@@ -62,6 +62,7 @@ import { formatDateKR, formatDateRangeKR, isPastDate } from "@/lib/dates";
 import { maskAccountNumber, maskName } from "@/lib/masking";
 import { cn } from "@/lib/utils";
 import type { ChatMessage } from "@/types";
+import { CHAT_ENABLED } from "@/lib/features";
 
 /** '영구정지' 버튼으로 즉시 계정을 정지할 때 함께 기록되는 경고 횟수 값(기록용) —
  * 경고 누적만으로는 자동 정지되지 않는다(QA #39 대응 시 2회 자동 영구정지 로직은 제거함).
@@ -724,7 +725,7 @@ const InstructorPublicProfile = () => {
             </div>
             <div className="flex flex-col items-center gap-0.5 rounded-lg bg-secondary px-2 py-3 text-center">
               <Globe2 className="h-4 w-4 text-primary" />
-              <span className="text-[10px] text-muted-foreground">채팅 응답률</span>
+              <span className="text-[10px] text-muted-foreground">{CHAT_ENABLED ? "채팅 응답률" : "응답률"}</span>
               <span className="text-sm font-bold text-foreground">
                 {responseRate === null ? "-" : `${responseRate}%`}
               </span>

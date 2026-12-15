@@ -14,6 +14,7 @@ import { formatKRW } from "@/lib/pricing";
 import { formatDateRangeKR, hoursSince } from "@/lib/dates";
 import { handleImageFallback, IMAGE_PLACEHOLDER } from "@/lib/image";
 import type { Booking } from "@/types";
+import { CHAT_ENABLED } from "@/lib/features";
 
 interface BookingHistoryListProps {
   diverId: string;
@@ -176,7 +177,7 @@ export function BookingHistoryList({ diverId }: BookingHistoryListProps) {
                 )}
 
                 {/* 상태별 하단 버튼: 예약완료/출발예정/진행중 → 그룹채팅, 종료 → 후기 작성, 취소 → 환불 내역 */}
-                {canChat && (
+                {canChat && CHAT_ENABLED && (
                   <Button
                     size="sm"
                     className="w-full gap-1.5 text-xs"
