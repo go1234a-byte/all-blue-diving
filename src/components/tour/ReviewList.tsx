@@ -199,7 +199,7 @@ export function ReviewList({ tourId }: ReviewListProps) {
                 </div>
               )}
               {review.instructorReply && (
-                <div className="ml-2 space-y-0.5 rounded-lg border-l-2 border-primary/50 bg-secondary/40 p-2">
+                <div className="ml-2 space-y-0.5 rounded-lg border border-primary/20 bg-primary/5 p-2">
                   <p className="flex items-center gap-1 text-[11px] font-semibold text-primary">
                     <MessageSquareReply className="h-3 w-3" />
                     강사 답글

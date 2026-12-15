@@ -865,7 +865,7 @@ const InstructorPublicProfile = () => {
                       {review.title && <p className="text-sm font-semibold text-foreground">{review.title}</p>}
                       {review.comment && <p className="text-xs text-muted-foreground">{review.comment}</p>}
                       {review.instructorReply && (
-                        <div className="ml-2 space-y-0.5 rounded-lg border-l-2 border-primary/50 bg-secondary/40 p-2">
+                        <div className="ml-2 space-y-0.5 rounded-lg border border-primary/20 bg-primary/5 p-2">
                           <p className="text-[11px] font-semibold text-primary">강사 답글</p>
                           <p className="break-keep text-xs text-foreground">{review.instructorReply}</p>
                         </div>
